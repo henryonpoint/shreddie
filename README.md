@@ -1,8 +1,12 @@
 # Shreddie
 
-A 3D downhill snowboard and ski trick game that runs in the browser. Seven riders, big air, rails, shortcuts and signature tricks.
+A 3D downhill snowboard and ski trick game that runs in the browser. Four mountains, seven riders, big air, rails, shortcuts and signature tricks.
 
 **Play:** https://henryonpoint.github.io/shreddie/
+
+## Mountains
+
+Neon Nowhere, Japan, the Swiss Alps and the Himalayas. Each has its own course, scenery, weather, music and best scores.
 
 ## Controls
 
