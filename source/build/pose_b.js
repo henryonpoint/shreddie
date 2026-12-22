@@ -1,0 +1,1 @@
+if(hero){const m=(n,sg)=>{const h=HAND[n],f=v=>v&&V(v[0]*sg,v[1],v[2]);return{d:f(h.d),p:f(h.p),e:f(h.e||[.55,-.6,.75]),g:h.g,t:h.t??.4}},st=this.hs=this.hs||{},u=1-Math.exp(-9*dt);for(const[S_,sg,n]of[['L',-1,this.at[0]],['R',1,this.at[1]]]){const h=m(n,sg),o=st[S_]=st[S_]||m(n,sg);for(const q of'dpe')o[q].lerp(h[q],u);o.g=lerp(o.g,h.g,u);o.t=lerp(o.t,h.t,u);hO[S_]=o}}

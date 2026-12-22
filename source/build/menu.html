@@ -1,0 +1,40 @@
+<style>
+#menu{display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+#menu>*{pointer-events:auto}
+#logo{padding:16px 18px 0;pointer-events:none}
+#logo h1{font:italic 900 clamp(26px,7.4vw,46px)/.84 Kanit,sans-serif;color:#fff;transform:skewY(-4deg);transform-origin:0 0;margin-top:14px;text-shadow:3px 3px 0 #0b0a1e}
+#logo h1 span{color:var(--acc)}
+#pick{padding:0 16px 14px;display:grid;gap:9px;grid-template-columns:minmax(0,1fr);background:linear-gradient(#0b0a1e00,#0b0a1ecc 22%,#0b0a1e 60%)}
+#shout{font:400 clamp(24px,7vw,40px)/1 "Permanent Marker",Kanit,cursive;color:#fff;transform:rotate(-5deg);transform-origin:0 100%;text-shadow:3px 3px 0 #0b0a1e;padding-left:4px;margin-bottom:-4px}
+#shout.go{animation:slam .5s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes slam{0%{transform:rotate(9deg) scale(2.4);opacity:0}100%{transform:rotate(-5deg) scale(1);opacity:1}}
+#nm{font:italic 900 clamp(44px,14.2vw,96px)/.86 Kanit,sans-serif;color:#fff;-webkit-text-stroke:2px #0b0a1e;paint-order:stroke fill;text-shadow:4px 4px 0 var(--acc);white-space:nowrap}
+#mid{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:14px;align-items:center}
+#bio{font-size:14.5px;line-height:1.32;color:#dfe3f5;min-height:4em}
+#stats{font-size:13px;display:grid;gap:4px}
+#stats div{display:grid;grid-template-columns:42px 1fr;align-items:center}
+#stats s{display:block;height:9px;background:#ffffff24;transform:skewX(-20deg)}
+#stats s u{display:block;height:100%;background:var(--acc);transition:width .25s}
+#chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#chips button{aspect-ratio:1/1.12;background:#1c1b3a;border-bottom:4px solid #3a3966;transform:skewX(-6deg);overflow:hidden;position:relative}
+#chips canvas{width:122%;height:100%;object-fit:cover;margin-left:-11%;transform:skewX(6deg);display:block;filter:saturate(.45) brightness(.6)}
+#chips button[aria-pressed=true]{border-color:var(--acc);background:var(--acc)}
+#chips button[aria-pressed=true] canvas{filter:none}
+#go{height:60px;background:var(--acc);color:#0b0a1e;font:italic 900 31px/1 Kanit,sans-serif;transform:skewX(-10deg);width:100%}
+#go:active{background:#fff}
+#row{display:flex;justify-content:space-between;font-size:14px;gap:10px;align-items:center;flex-wrap:wrap;color:#c9cdea}
+#row button{min-height:40px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+@media(min-aspect-ratio:1/1){#menu{display:block}#pick{position:absolute;right:0;top:0;bottom:0;width:min(52vw,620px);align-content:center;padding:14px 34px 14px 26px;background:linear-gradient(90deg,#0b0a1e00,#0b0a1ed9 24%)}#nm{font-size:clamp(34px,min(6.4vw,14vh),84px)}#shout{font-size:clamp(20px,min(3.2vw,8vh),40px)}#bio{min-height:0}}
+@media(max-height:460px){#pick{gap:5px}#bio{font-size:13px;line-height:1.2}#go{height:44px;font-size:24px}#row button{min-height:28px}#chips button{aspect-ratio:1.25}}
+</style>
+<div id="menu" class="scr hide">
+  <div id="logo"><h1>Stupid <span>Steep</span></h1></div>
+  <div id="pick">
+    <div id="shout"></div><h2 id="nm"></h2>
+    <div id="mid"><p id="bio"></p><div id="stats"></div></div>
+    <div id="chips" role="group" aria-label="Choose a rider"></div>
+    <button id="go">Drop in</button>
+    <div id="row"><span id="best"></span><span><button id="mus" aria-pressed="true">Music: on</button> &nbsp; <button id="mc" aria-pressed="true">Voice: on</button></span></div>
+  </div>
+</div>
+
