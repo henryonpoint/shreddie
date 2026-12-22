@@ -63,3 +63,18 @@ r("await bar(97);R.compile(S,cam);","""await bar(94,'Waxing everything');comp.se
 
 r("if(state=='menu'){r.mode='idle';","if(state=='menu'){r.look.body.level(0);r.mode='idle';")
 r("player.d-r.d>25)r.look.root.visible=false","player.d-r.d>(state=='run'?6.5:25))r.look.root.visible=false")
+# ================= RIDING BACKWARDS =================
+# boards stay reversed, the rider opens up to face downhill: the pose is the mirror image of the normal one
+r("const c=this.c,hero=r.mode=='idle',b=c.board,S0=hero?0:b?-PI/2:0;","""const c=this.c,hero=r.mode=='idle',b=c.board,S0=hero?0:b?-PI/2:0;
+  {const odd=Math.abs(Math.round((r.spin||0)/PI))%2,busy=r.air&&Math.abs(r.ws||0)>2.5&&!(r.prep>.35);if(!busy)this.swT=(r.sw?1:0)^odd;const no=hero||!b||r.crash>0||(r.air&&r.grab);this.sww=hero?0:lerp(this.sww||0,no?0:this.swT||0,ease(r.air?11:8,dt))}
+  const W=this.sww<.001?0:this.sww,Wm=1-2*W;if(W){const o=r;r=Object.create(o);for(const q of['steer','edge','hipT','shT','armT','ws'])r[q]=(o[q]||0)*Wm}""")
+r("const N=[...hip,fwd,sd,tw,...hL,...hR,...gp,...gr,...fL,...fR,bp,at];","const N=[...hip,fwd,sd,tw,...hL,...hR,...gp,...gr,...fL,...fR,bp,at];if(W){const M=N.slice();for(const i of[2,4,5,14,15,16])M[i]=-N[i];for(let i=0;i<3;i++){const z=i==2?-1:1;M[6+i]=N[9+i]*z;M[9+i]=N[6+i]*z}for(let i=0;i<18;i++)N[i]=lerp(N[i],M[i],W)}")
+r("  const hO={L:{},R:{}},gm=G.matrix","  if(W){hd.yaw=lerp(hd.yaw,-PI-hd.yaw,W);hd.roll*=Wm}if(!b&&r.rv)hd.yaw-=clamp(r.rv,-1,1);\n  const hO={L:{},R:{}},gm=G.matrix")
+r("const k=(r.hipT||0)>0?'L':'R';hO[k]={d:V(s*.5,-.55,.5),p:V(-s*.1,-.9,.25),g:.02,t:0}","const m=W>.5?-1:1,k=(r.hipT||0)*m>0?'L':'R';hO[k]={d:V(s*.5,-.55,.5*m),p:V(-s*.1,-.9,.25*m),g:.02,t:0}")
+r("S0*lerp(.84,.66,this.gd)+P[5]","lerp(S0*lerp(.84,.66,this.gd),-PI-S0*lerp(.84,.66,this.gd),W)+P[5]")
+r("twist:hero?.06:b?lerp(.18,.46,this.gd):0","twist:hero?.06:b?lerp(.18,.46,this.gd)*Wm:0")
+r("hero?0:clamp((r.v||0)*.0032,0,.17)+Math.sin(t*17)*.008)","hero?0:(clamp((r.v||0)*.0032,0,.17)+Math.sin(t*17)*.008)*Wm)")
+# skis: a quick slide round to face forward again
+r("this.spin+(this.sw?PI:0)*(this.crash>0?0:1)*(this.air||this.rail||1?1:0)","this.spin+(this.rv||0)+(this.sw?PI:0)")
+r(" place(dt){const r=this.look.root;"," place(dt){const r=this.look.root;if(Math.abs(this.ws)>1)this.lw=Math.sign(this.ws);if(!this.c.board&&this.sw&&!this.air&&!this.rail&&this.crash<=0){this.sw=0;this.rv0=-PI*(this.lw||1);this.rvT=0;this.rv=this.rv0}else if(this.rv){this.rvT+=dt;this.rv=this.rvT>.62?0:this.rv0*(1-ss(.06,.62,this.rvT));if(this.crash>0)this.rv=0}")
+r("wipe(){this.air=false;","wipe(){if(this.sw){this.sw=0;this.spin+=PI}this.rv=0;this.air=false;")
