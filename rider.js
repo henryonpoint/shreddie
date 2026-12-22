@@ -153,6 +153,7 @@ export const LOOKS={
    t.mirror(()=>{t.col('#ffc21a').poly([J.shinL[0]+.04,J.hips[1]-.16],[J.shinL[0]+.1,J.hips[1]-.18],[J.shinL[0]+.09,J.shinL[1]+.0],[J.shinL[0]+.13,J.shinL[1]],[J.shinL[0]+.03,.15],[J.shinL[0]+.05,J.shinL[1]-.04],[J.shinL[0]+.01,J.shinL[1]-.04])})}}};
 
 const FC=new Map();
+const SHM=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});
 export class Body{ // skinned rider
  constructor(data,id,hi=1){const D=data,LK=LOOKS[id],n=D.n,q=b64(D.pos,Uint16Array),p=new Float32Array(n*3),nb=b64(D.nor,Int8Array),nr=new Float32Array(n*3);for(let i=0;i<n;i++)for(let k=0;k<3;k++){const s=k==1?1:-1;p[i*3+k]=s*(D.min[k]+q[i*3+k]/65535*(D.max[k]-D.min[k]));nr[i*3+k]=s*nb[i*3+k]/127}
   const g=new T.BufferGeometry(),pt=b64(D.part,Uint8Array),hd=b64(D.head,Uint8Array),ao=b64(D.ao,Uint8Array),cv=b64(D.cv,Uint8Array),col=new Float32Array(n*3),fx=new Float32Array(n*4),c=D.parts.map(k=>new T.Color(LK.pal[k]||'#ffffff'));
@@ -170,14 +171,19 @@ export class Body{ // skinned rider
     if(vF.w<-.5&&vF.w>-1.5){tSpec=.2;tSat=.45;tInk*=.8;}
     if(vF.w>-.5&&vF.w<2.5){tSat=.62;tInk=band(cv,.62,fwidth(cv)*.7+.08)*.7;float fo=smoothstep(.02,.55,cv),ri=smoothstep(.02,.5,-cv);diffuseColor.rgb*=1.-.36*fo;diffuseColor.rgb=mix(diffuseColor.rgb,min(diffuseColor.rgb*1.35+.05,vec3(1.)),ri*.6);diffuseColor.rgb*=mix(.72,1.05,smoothstep(.2,.95,vF.x));if(vF.w>.01&&vF.w<.95)tSpec=vF.w*.5;}}`,nrm:'if(vF.w<-1.5){vec3 hc=(viewMatrix*vec4(headC,1.)).xyz;vec3 sp=normalize(-vViewPosition-hc);normal=normalize(mix(normal,sp,.14+.76*tEye));}',post:'outgoingLight+=diffuseColor.rgb*(1.-tInk*.9)*(.16+.16*band(dot(cn,cv),.62,.04))*mix(.7,1.,tAO);'});
   this.root=new T.Group();this.bones=D.bones.map(k=>{const b=new T.Bone();b.position.copy(this.rest(k));this.root.add(b);return b});this.B={};D.bones.forEach((k,i)=>this.B[k]=this.bones[i]);
-  const m=this.mesh=new T.SkinnedMesh(g,this.mat),ik=this.ink=new T.SkinnedMesh(g,inkMat(1.7,true,{sway:this.sway,hy:{value:D.land.ey-.02},jaw:this.jw,jy:this.jyU={value:V(D.land.mouth[1],LK.beard?1:0,D.land.hf)}}));this.root.add(m,ik);this.root.updateMatrixWorld(true);const sk=new T.Skeleton(this.bones);m.bind(sk,new T.Matrix4());ik.bind(sk,new T.Matrix4());m.castShadow=m.receiveShadow=true;m.frustumCulled=ik.frustumCulled=false;
+  const m=this.mesh=new T.SkinnedMesh(g,this.mat),ik=this.ink=new T.SkinnedMesh(g,inkMat(1.7,true,{sway:this.sway,hy:{value:D.land.ey-.02},jaw:this.jw,jy:this.jyU={value:V(D.land.mouth[1],LK.beard?1:0,D.land.hf)}}));this.root.add(m,ik);this.root.updateMatrixWorld(true);const sk=new T.Skeleton(this.bones);m.bind(sk,new T.Matrix4());ik.bind(sk,new T.Matrix4());m.receiveShadow=true;
+  /* lighter versions for speed: same vertices, fewer triangles */
+  const alt=s=>{const h=new T.BufferGeometry();for(const k in g.attributes)h.setAttribute(k,g.attributes[k]);h.setIndex(new T.BufferAttribute(b64(s,Uint16Array),1));return h};
+  const lo=(D.lod||[]).map(alt);this.G=[g,lo[0]||g,lo[1]||g];this.lv=0;const sh=this.sh=new T.SkinnedMesh(this.G[2],SHM);sh.bind(sk,new T.Matrix4());sh.castShadow=true;this.root.add(sh);m.frustumCulled=ik.frustumCulled=sh.frustumCulled=false;
   const J=this.J;this.RF={};for(const s of'LR'){const l=(a,b)=>J[a+s].distanceTo(J[b+s]);this[s]={th:l('thigh','shin'),sh:l('shin','foot'),ua:l('uarm','larm'),fa:l('larm','hand')};
    const bend=(a,b,c)=>{const d=c.clone().sub(a).normalize(),e=b.clone().sub(a);return e.addScaledVector(d,-e.dot(d)).normalize()};const ep=bend(J['uarm'+s],J['larm'+s],J['hand'+s]);
    this.RF['uarm'+s]=this.fr(J['larm'+s].clone().sub(J['uarm'+s]),ep);this.RF['larm'+s]=this.fr(J['hand'+s].clone().sub(J['larm'+s]),ep);{const hd=J['mid'+s].clone().sub(J['hand'+s]).normalize(),ac=J['k5'+s].clone().sub(J['k2'+s]);let pm=V().crossVectors(hd,ac).normalize();if(pm.dot(J['tT'+s].clone().sub(J['hand'+s]))<0)pm.negate();this.RF['hand'+s]=this.fr(hd,pm);ac.normalize();this.HA=this.HA||{};const td=J['tT'+s].clone().sub(J['tA'+s]).normalize(),want=ac.clone().multiplyScalar(.75).addScaledVector(pm,.75).addScaledVector(hd,.35).normalize();
     const curl=ac.clone();if(V().crossVectors(curl,hd).dot(pm)<0)curl.negate();this.HA[s]={curl,th:V().crossVectors(td,want).normalize(),ta:td.angleTo(want),hd,pm}}
    this.RF['thigh'+s]=this.fr(J['shin'+s].clone().sub(J['thigh'+s]),V(0,0,-1));this.RF['shin'+s]=this.fr(J['foot'+s].clone().sub(J['shin'+s]),V(0,0,-1))}}
- /* swap the painted expression, cached per rider */
- face(n,blink){const e=EX[n]||EX.cocky;if(this.fn!==n+(blink?1:0)){this.fn=n+(blink?1:0);const key=this.id+this.fn+this.hi;let t=FC.get(key);if(!t){CUR=blink?{...e,A:{...e.A,op:.22},B:{...e.B,op:e.B.op<=0?0:.22}}:e;const c=canvasPair(640*this.hi,640*this.hi);paintHead(c,this.land,LOOKS[this.id].face(this.land));t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.premultiplyAlpha=true;FC.set(key,t)}this.hm.value=t}this.jT=e.jaw||0;this.ex=e}
+ level(k){if(k!=this.lv){this.lv=k;this.mesh.geometry=this.G[k];this.ink.geometry=this.G[k]}}
+ /* painted expressions, cached per rider. paint() returns the texture only when it had to make it */
+ paint(n,blink){const e=EX[n]||EX.cocky,key=this.id+n+(blink?1:0)+this.hi;if(FC.has(key))return null;CUR=blink?{...e,A:{...e.A,op:.22},B:{...e.B,op:e.B.op<=0?0:.22}}:e;const c=canvasPair(640*this.hi,640*this.hi);paintHead(c,this.land,LOOKS[this.id].face(this.land));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.premultiplyAlpha=true;FC.set(key,t);return t}
+ face(n,blink){const e=EX[n]||EX.cocky,f=n+(blink?1:0);if(this.fn!==f){this.fn=f;this.paint(n,blink);this.hm.value=FC.get(this.id+f+this.hi)}this.jT=e.jaw||0;this.ex=e}
  rest(k){return this.J[k]}
  fr(d,p){const y=d.clone().normalize(),z=p.clone().addScaledVector(y,-p.dot(y));if(z.lengthSq()<1e-6)z.set(1,0,0).addScaledVector(y,-y.x);z.normalize();const x=V().crossVectors(y,z);return Q().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))}
  aim(k,pos,d,p){const b=this.B[k];b.position.copy(pos);b.quaternion.copy(this.fr(d,p)).multiply(this.RF[k].clone().invert())}
