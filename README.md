@@ -6,7 +6,7 @@ A 3D downhill snowboard and ski trick game that runs in the browser. Four mounta
 
 ## Mountains
 
-Neon Nowhere, Japan, the Swiss Alps and the Himalayas. Each has its own course, scenery, weather, music and best scores.
+Neon Nowhere, Japan, the Swiss Alps, the Himalayas and Aspen. Each has its own course, scenery, weather, music and best scores.
 
 ## Controls
 

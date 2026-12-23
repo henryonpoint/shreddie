@@ -1,0 +1,11 @@
+LEVELS.push((()=>{const st=d=>Math.max(ss(20,50,d)*(1-ss(430,480,d)),ss(1890,1930,d)*(1-ss(2230,2280,d)),ss(2540,2600,d));return LV_({id:'aspen',st,pd:.8,nm:'Aspen',tag:'Fur coats, tiny dogs, forty-eight dollar cocoa.',ac:'#ffc83a',len:4400,vb:2590,
+  cx:d=>62*Math.sin(d*.0038+.3)+20*Math.sin(d*.0098+1.6),w:d=>lerp(26+5*Math.sin(d*.0055+2),20.5,ss(2560,2640,d)),sl:.315,roll:d=>9*Math.sin(d*.0081+1.2),bump:d=>2.1*Math.sin(d*.045),
+  bk:d=>lerp(.068,.026,st(d)),side:(d,s)=>lerp(lerp(-.55,1.0,ss(.25,.7,noise(d*.0035+(s>0?40:9),s>0?3.3:8.1))),.12,st(d)),
+  cliffs:[[880,20],[1390,24],[2440,24],[3090,28],[3860,30]],seed:29,
+  shorts:[{a:1090,b:1300,s:1,h:10,n:'VALET LANE'},{a:1590,b:1800,s:-1,h:11,n:'TRUST FUND DROP'},{a:3440,b:3620,s:1,h:9,n:'SERVICE ENTRANCE'}],
+  sheds:[{a:560,b:700,u:-15}],clear:[[1945,2190]],z:[1420,2560],zg:[1440,2580],nt:2580,village:0,zn:['','','Bubbly Bowl','Ritzy Row'],
+  tk:.42,ob:36,rk:420,rkC:'#ffd0c0',dye:['#b5122f','#ffc83a','#fff0c0'],dR:[.74,.04,.14],dB:[1.0,.72,.10],rT:[1.22,.92,.90],shC:['#7a1f3a','#c8961e','#8d86a0'],
+  pano:['pano_aspen_a','pano_aspen_b','pano_aspen_b'],aur:.35,stands:[[1390,1]],
+  gates:[[2,'DROP IN','#7a1230','#ffc83a',11],[1440,'BUBBLY BOWL','#ffe9b0','#7a1230',15],[2580,'RITZY ROW','#17102a','#ffc83a',15],[4400,'YOU LIVED','#7a1230','#ffc83a',17]],
+  bb:[[510,1,'PARKING: $900 AN HOUR'],[800,-1,'YOUR CAR IS TOO CHEAP'],[1040,-1,'AIR: NOW WITH GOLD'],[1240,-1,'HELIPAD FULL. TRY THE OTHER ONE'],[1840,1,'SHAKEN, NOT GROOMED'],[2350,-1,'BUTLERS MUST YIELD']],
+  riff:[0,0,7,0,12,0,10,7,0,0,7,0,12,14,10,7],ch:[0,-3,5,-2],lead:[36,40,43,45,48,52],lk:'triangle'})})());

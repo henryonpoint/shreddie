@@ -99,6 +99,9 @@ if LV=='japan':
 elif LV=='swiss':
     M_('footA','foot',640,21,4200,1050,True);M_('footB','foot',640,35,4200,850,True)
     MS['pyr']=pyramid('pyr',1400,19,9000,4400);M_('wall','wall',1024,8,9000,3300);M_('massif','massif',1024,52,9000,3300);M_('wall2','wall',768,41,9000,2900);M_('horn2','horn',768,27,9000,3300)
+elif LV=='aspen':
+    M_('footA','foot',640,21,4200,1050,True);M_('footB','foot',640,35,4200,850,True)
+    MS['pyr']=pyramid('pyr',1200,33,9000,4100);MS['pyr2']=pyramid('pyr2',1200,58,9000,4000);M_('massif','massif',1024,52,9000,3000);M_('wall2','wall',768,41,9000,2800);M_('horn2','horn',768,27,9000,3000)
 else:
     M_('massif','massif',1024,14,9000,4300);M_('wall','wall',1024,8,9000,4000);M_('horn','horn',1024,63,9000,4300);M_('massif2','massif',1024,91,9000,4600);M_('wall2','wall',768,41,9000,3600)
 # ---- material
@@ -129,6 +132,10 @@ elif LV=='swiss':
     place('pyr',12,12500,1.65,1.66,28,3)
     for k,az,r,s,sz,rot in [('massif',-42,15500,1.6,1.35,100),('wall',-92,14500,1.6,1.45,95),('massif',-138,14500,1.5,1.5,140),('wall2',178,16000,1.6,1.6,200),('horn2',132,15500,1.5,1.4,70),('wall',86,15500,1.6,1.4,-80),('massif',50,17500,1.6,1.25,10)]: place(k,az,r,s,sz,rot,3)
     for i,az in enumerate(range(-172,180,26)): place(['wall','horn2','massif','wall2'][i%4],az+rs.uniform(-8,8),rs.uniform(25000,31000),2.4,rs.uniform(1.4,1.9),rs.uniform(0,360),4,i%2==0)
+elif LV=='aspen':
+    place('pyr',4,12800,1.35,1.42,40,3);place('pyr2',25,13600,1.4,1.45,115,3)
+    for k,az,r,s,sz,rot in [('massif',-36,16500,1.6,1.15,100),('horn2',-78,15500,1.6,1.25,95),('massif',-128,15500,1.5,1.35,140),('wall2',178,16000,1.6,1.4,200),('horn2',128,15500,1.5,1.3,70),('massif',84,15500,1.6,1.3,-80),('wall2',56,17500,1.5,1.05,10)]: place(k,az,r,s,sz,rot,3)
+    for i,az in enumerate(range(-172,180,26)): place(['massif','horn2','wall2'][i%3],az+rs.uniform(-8,8),rs.uniform(25000,31000),2.4,rs.uniform(1.2,1.6),rs.uniform(0,360),4,i%2==0)
 else:
     place('massif2',14,14500,2.5,1.9,20,3)
     for k,az,r,s,sz,rot in [('horn',-26,15500,1.7,1.7,100),('wall',-66,14500,1.8,1.75,60),('massif',-108,14000,1.8,1.9,140),('wall2',-150,15000,1.7,1.9,170),('horn',172,14500,1.8,1.8,200),('massif2',130,15500,1.8,1.6,70),('wall',88,14500,1.8,1.8,-80),('massif',52,16500,1.8,1.75,10)]: place(k,az,r,s,sz,rot,3,az<0)

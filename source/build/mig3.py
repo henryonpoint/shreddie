@@ -251,4 +251,5 @@ r("FULL STUPID!","FULL SHRED!");r("[900000,'Stupid']","[900000,'Legend']");r("['
 exec(open('/home/claude/v2/m4.py').read())
 exec(open('/home/claude/v2/m5.py').read())
 exec(open('/home/claude/v2/m6.py').read())
+exec(open('/home/claude/v2/m7.py').read())
 open('/home/claude/v2/index.html','w').write(s)

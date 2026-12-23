@@ -1,0 +1,3 @@
+/* aspen: bluebird, golden hour, then the lights come on */
+MOODS.push((()=>{const A={...DAY_,top:'#0a4fd0',mid:'#3a9af8',hor:'#c4eaff',fog:'#b8dcf8',sun:'#fff2d4',si:1.28,dir:[-.6,.6,.42],fd:.0014},G={d:0,top:'#4a3fb8',mid:'#ff8f8a',hor:'#ffd98a',fog:'#ffbfa0',sun:'#ffc070',si:1.38,am:'#8a5cc8',ak:.66,rc:'#ffe09a',hs:'#c49cff',hg:'#ffb09a',hi:1.28,dir:[-.6,.34,-.62],n:0,k:.8,fd:.0014},N={...NIGHT_,d:0,top:'#120a48',mid:'#5a2a98',hor:'#ff8a7a',fog:'#7a4aa0',sun:'#c8b4ff',si:.66,am:'#6a50d0',ak:.72,rc:'#ffcf7a',hs:'#7a64f0',hg:'#b05a9a',dir:[.5,.6,.44],fd:.0015};return[{...A,d:-200},{...A,d:1150},{...G,d:1600},{...G,d:2150},{...N,d:2640,n:.72,k:.4},{...N,d:3200,n:.9},{...N,d:9e3,n:.9}]})());
+LEVELS[4].pw=[1150,1600,9e4,9e5];
