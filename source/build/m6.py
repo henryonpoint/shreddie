@@ -1,0 +1,71 @@
+# ================= HITS, ONLINE, HOW TO PLAY, REAL VOICES, HENRY'S SONG =================
+import json as _j
+_vj=open('/home/claude/tts/voice.json').read()
+# ---- sound: song + voice clips
+r("/* ---------- sound ---------- */","/* ---------- sound ---------- */\nconst VJ="+_vj.replace('\\','\\\\') .replace('\\\\"','\\"')+";\nconst SONG={drop:15.652,end:117.391};")
+r("nx=0,st=0,nb;","nx=0,st=0,nb,raw={},buf={},song=null,sg=null,vsrc=null,duck=0;\n const dec=async k=>{if(!A||!raw[k]||buf[k])return;const a=raw[k];raw[k]=null;try{buf[k]=await A.decodeAudioData(a)}catch(e){console.warn('audio',k,e);return}if(k=='song')api.play(0)};")
+r(" return{get on(){return on},"," const api={get on(){return on},feed(k,ab){raw[k]=ab;dec(k)},\n play(off){if(!A||!buf.song)return;const t=A.currentTime;if(song){const o=song,g=sg;g.gain.setTargetAtTime(0,t,.03);setTimeout(()=>{try{o.stop()}catch{}g.disconnect()},250)}song=A.createBufferSource();song.buffer=buf.song;song.loop=true;song.loopStart=SONG.drop;song.loopEnd=SONG.end;sg=A.createGain();sg.gain.value=.86;song.connect(sg).connect(lp);song.start(t,Math.max(0,off))},\n voice(t){const m=VJ.m[t];if(!A||!buf.voice||!m)return false;if(vsrc)try{vsrc.stop()}catch{}const n=A.currentTime;vsrc=A.createBufferSource();vsrc.buffer=buf.voice;const g=A.createGain();g.gain.value=1.15;vsrc.connect(g).connect(out);vsrc.start(n,m[0],m[1]+.03);if(mus&&on){mus.gain.cancelScheduledValues(n);mus.gain.setTargetAtTime(.24,n,.03);mus.gain.setTargetAtTime(.5,n+m[1]*.9,.12)}return true},\n get dbg(){return{A:A?.state,song:!!song,buf:Object.keys(buf)}},")
+r("nx=A.currentTime+.1},","nx=A.currentTime+.1;dec('song');dec('voice')},")
+r("if(nx<t)nx=t+.05;const hot=r&&(r.un>0||r.inf)","if(song){song.playbackRate.setTargetAtTime(play&&r&&(r.un>0||r.inf)?1.05:1,t,.3);return}if(nx<t)nx=t+.05;const hot=r&&(r.un>0||r.inf)")
+r(" pause(p){if(A)p?A.suspend():A.resume()}}})();"," pause(p){if(A)p?A.suspend():A.resume()}};return api})();")
+i=s.index("let VO=null;try{");j=s.index("\n",s.index("function speak(t,",i));s=s[:i]+"function speak(t){if(voice)snd.voice(t)}"+s[j:]
+r("$('load').style.opacity=0;","for(const[k,f]of[['voice','voice.mp3'],['song','song.mp3']])fetch(f).then(q=>q.ok?q.arrayBuffer():0).then(a=>a&&snd.feed(k,a)).catch(()=>{});$('load').style.opacity=0;")
+r("if(e=='x')","if(e=='x')") if 0 else None
+# ---- code + screens
+r("\nconst PRE=[];function frame(dt)","\n"+open('/home/claude/v2/play.js').read()+"\nconst PRE=[];function frame(dt)")
+r('<div id="hud" class="scr hide">',open('/home/claude/v2/play.html').read()+'<div id="hud" class="scr hide">')
+r('<button id="bb">Boost</button></div>','<button id="bb">Boost</button><button id="bh">Hit</button></div>')
+r('<div id="tm">0:00.0</div></div>','<div id="tm">0:00.0</div><div id="trk2">Tricks <b id="tpl">1st</b></div></div>')
+r('<div id="mt"></div>','<div id="mt"></div><div id="mtl">Super meter</div>')
+r('<small>mph</small></div>\n</div>','<small>mph</small></div>\n  <div id="kb"><span><kbd>&larr;</kbd><kbd>&rarr;</kbd>Steer, spin</span><span><kbd>&uarr;</kbd><kbd>&darr;</kbd>Flip</span><span><kbd>Space</kbd>Jump</span><span><kbd>J</kbd><kbd>K</kbd>Grab</span><span><kbd>H</kbd>Hit</span><span><kbd>Shift</kbd>Boost</span></div>\n</div>')
+r('    <div id="row">','    <div id="mpb"><button id="multi">Race friends</button><button id="howb">How to play</button></div>\n    <div id="row">')
+r('<div class="big" id="rs"></div><dl id="rl"></dl>','<div class="big" id="rs"></div><div id="win2"><div><small>Race winner</small><b id="wr"></b></div><div><small>Trick winner</small><b id="wt"></b></div></div><div id="stand"></div><dl id="rl"></dl>')
+r('<button id="swap">Swap rider</button></div></div></div>','<button id="swap">Swap rider</button><button id="mpre" style="grid-column:1/-1">Back to the room</button></div></div></div>')
+r('<h2>Catch your breath</h2><dl id="keys"></dl><div class="b"><button id="resume">Keep sending</button><button id="quit">Quit run</button></div>','<h2>Catch your breath</h2><p style="margin-bottom:14px">Forgot a button? The controls and super mode are explained in here.</p><div class="b"><button id="resume">Keep sending</button><button id="quit">Quit run</button><button id="howp" style="background:#fff;color:var(--ink);grid-column:1/-1">How to play</button></div>')
+i=s.index("$('keys').innerHTML=");j=s.index("\n",i);s=s[:i]+s[j+1:]
+r("btn('bb','boost');","btn('bb','boost');btn('bh','hit');")
+r("tch.g2);I.boost=","tch.g2);I.hit=!!(g('KeyH','KeyF')||tch.hit);I.boost=")
+r("addEventListener('keydown',e=>{if(e.repeat)","addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||!$('how').classList.contains('hide')||!$('mp').classList.contains('hide'))return;if(e.repeat)")
+r("for(const i of['menu','lvls','hud','res','pau'])","for(const i of['menu','lvls','hud','res','pau','mp'])")
+# rider: swings, being hit, remote riders
+r(" update(dt,I){"," /* somebody else's rider: glide along their last known line, pulled toward the truth */\n remote(dt){const s=this.ns;if(!s)return this.place(dt);const a=Math.min(1.2,performance.now()/1000-this.nt),F=s[7],k=1-Math.exp(-9*dt),was=this.air;this.H=lerp(this.H,s[4],k);this.v=lerp(this.v,s[5],k);const td=s[1]+s[5]*Math.cos(s[4])*a,tx=s[2]+s[5]*Math.sin(s[4])*a;if(Math.abs(td-this.d)>28){this.d=td;this.x=tx}else{this.d+=s[5]*Math.cos(s[4])*dt;this.x+=s[5]*Math.sin(s[4])*dt;this.d+=(td-this.d)*k;this.x+=(tx-this.x)*k}this.u=this.x-cx(this.d);\n  this.air=!!(F&1);this.tuck=F&4?1:0;this.boosting=F&8?1:0;this.inf=!!(F&16);this.inv=F&64?.5:0;this.wind=!!(F&128);const cr=!!(F&32)||(this.pk||0)>now;if(cr&&this.crash<=0){this.crash=1.2;puff(this,14)}else if(!cr)this.crash=0;else this.crash=Math.max(.05,this.crash-dt);\n  this.rail=s[23]>=0?RAILS[s[23]]||null:null;const sw=F&2?1:0;if(this.crash>0){this.flip+=dt*9;this.spin+=dt*3}else if(sw!=this.sw||Math.abs(s[8]-this.flip)>4||Math.abs(s[9]-this.spin)>4){this.sw=sw;this.flip=s[8];this.spin=s[9]}else{this.flip+=s[10]*dt+(s[8]+s[10]*Math.min(a,.3)-this.flip)*k;this.spin+=s[11]*dt+(s[9]+s[11]*Math.min(a,.3)-this.spin)*k}\n  this.wf=s[10];this.ws=s[11];this.cork=s[12];this.steer=lerp(this.steer,s[13],k);if(s[14]<0)this.grab=null;else{const i=s[14]%10,g=s[14]>=10;if(!this.grab||this.grab.i!=i)this.grab={i,sig:g,t:s[15]};else this.grab.t+=dt}\n  this.charge=s[16];this.score=s[17];this.let=s[18];this.un=s[19];if(s[20]&&!this.done)this.done=s[20];this.atk=Math.max(0,Math.max(s[21]-a,(this.atk||0)-dt));this.atkDir=s[22];this.kos=s[24];this.vy=s[6]-GRAV*a;this.deep=0;this.squash=Math.max(0,this.squash-dt*3.4);\n  const g=ground(this.d,this.u,this.y);if(this.rail)this.y=this.rail.y(clamp(this.d,this.rail.a,this.rail.b));else if(this.air){this.airT+=dt;const ty=s[3]+s[6]*a-.5*GRAV*a*a;this.y+=this.vy*dt;this.y+=(ty-this.y)*k;if(Math.abs(ty-this.y)>30)this.y=ty;if(this.y<g)this.y=g;this.prep=this.vy<0?1-ss(.8,5,this.y-g):0}else{if(was)this.squash=.6;this.airT=0;this.prep=0;this.y=Math.abs(this.y-g)>6?g:lerp(this.y,g,1-Math.exp(-22*dt))}\n  this.place(dt)}\n update(dt,I){this.wind=false;swing(this,I,dt);")
+r(" wipe(){"," wipe(by){this.atk=0;this.wind=false;const say_=by&&this.me?0:1;")
+r("if(this.me){say(pick(LINES.crash),1);snd.crash();kick=2}","if(this.me){if(by){say(pick(KO.got),1);toast(nmOf(by)+' knocked you down')}else say(Math.random()<.45?RL_[this.c.id][3]:pick(LINES.crash),1);snd.crash();kick=2}")
+r("lastG:-9,railT:0,done:0,","lastG:-9,railT:0,done:0,atk:0,atkCd:0,atkDir:0,atkT:null,kos:0,wind:false,pk:0,hitCd:0,lastKO:-9,")
+r("{const s=Math.round(this.pot*Math.max(1,MX(this.mult))/10)*10;","{const s=Math.round(this.pot*Math.max(1,MX(this.mult))*(this.me||this.nick?1:this.tk??=.12+Math.random()*.38)/10)*10;") if "{const s=Math.round(this.pot*Math.max(1,MX(this.mult))/10)*10;" in s else r("const s=Math.round(this.pot*Math.max(1,MX(this.mult))/10)*10;","const s=Math.round(this.pot*Math.max(1,MX(this.mult))*(this.me||this.nick?1:this.tk??=.12+Math.random()*.38)/10)*10;")
+r("if(p>7000){say(pick(LINES.huge),2)","if(p>7000){say(Math.random()<.5?RL_[this.c.id][1+(Math.random()*2|0)]:pick(LINES.huge),2)")
+r("say('UNHINGED!',2)","say('SUPER MODE!',2)");r("say('unhinge over')","state=='run'&&toast('Super mode over')");r("if(t=='unhinge over')return;","")
+r("h=touch?'Hold Grab or Style now: signature trick!':'Hold J or K now: signature trick!'","h=touch?'Super mode: hold Grab for a signature trick!':'Super mode: hold J or K for a signature trick!'")
+r("'Hold Boost to spend the meter, or fill it to go Unhinged':'Hold Shift to boost, or fill the meter to go Unhinged'","'Fill the meter for super mode, or hold Boost to use it now':'Fill the meter for super mode, or hold Shift to use it now'")
+r("go Unhinged for signature t","go into super mode for signature t")
+# pose: wind up and swing
+r("if(W){const M=N.slice();for(const i of[2,4,5,14,15,16])","if(!hero&&(r.atk>0||r.wind)){const t=r.atk>0?.44-r.atk:.0,c0=Math.cos((r.spin||0)+(r.sw?PI:0)+(r.rv||0)),D=(r.atkDir||1)*(c0<0?-1:1)*(W>.5&&b?1:1),h=r.wind&&!(r.atk>0)?1:1-ss(.05,.13,t),x=ss(.07,.15,t)*(1-ss(.3,.44,t)),o=D>0?9:6,A=(i,v,a)=>N[i]=lerp(N[i],v,a);k=30;A(o,-D*.05,h*.8);A(o+1,1.5,h*.8);A(o+2,.35,h*.8);A(o,D*1.12,x);A(o+1,1.2,x);A(o+2,-.12,x);N[4]-=D*(.34*x-.2*h);N[5]+=-D*(.55*x-.4*h);N[0]+=D*.14*x}if(W&&!(r.atk>0)){const M=N.slice();for(const i of[2,4,5,14,15,16])")
+r(":r.boosting||(r.charge||0)>.5?'snarl'",":r.atk>0?'yell':r.boosting||(r.charge||0)>.5?'snarl'")
+# rivals
+r("const n={x:0,y:0,jump:false,g1:false,g2:false,boost:","const n={x:0,y:0,jump:false,g1:false,g2:false,hit:false,boost:")
+r(" if(r.air){if(!o.p||o.p.d!=r.airT0)"," fight(r,n);\n if(r.air){if(!o.p||o.p.d!=r.airT0)")
+r("q.update(dt,brain(q));if(q.d>LEN&&!q.done)","if(q.net){q.remote(dt);continue}q.update(dt,brain(q));if(q.d>LEN&&!q.done)")
+r("for(const q of rivals){if(q.d<LEN+120){","for(const q of rivals){if(q.net){q.remote(dt);if(q.done&&q.d>LEN+25)q.mode='win'}else if(q.d<LEN+120){")
+r("if(q.net){q.remote(dt);continue}q.update","q.update")
+r("if(r.boosting||r.v>q.v+3){q.wipe();q.x+=Math.sign(du||1)*2;r.fill(16);r.score+=1000;say(pick(LINES.shove),1);snd.land(1);kick=1}","if(r.boosting&&q.inv<=0&&!(q.un>0||q.inf)){knock(r,q)}")
+r("q.x+=Math.sign(du||1)*.5}","if(!q.net)q.x+=Math.sign(du||1)*.5}")
+# flow
+r("if(wasMe","if(wasMe") if 0 else None
+r("function pause(p){if(p&&state!='run')return;paused=p;","function pause(p){if(p&&state!='run')return;if(MP.on){show('hud',...(p?['pau']:[]));return}paused=p;")
+r("addEventListener('blur',()=>{for(const k in K)K[k]=0;if(state=='run')pause(true)})","addEventListener('blur',()=>{for(const k in K)K[k]=0;if(state=='run'&&!MP.on)pause(true)})");r("if(document.hidden&&state=='run')pause(true)","if(document.hidden&&state=='run'&&!MP.on)pause(true)")
+r("$('quit').onclick=menu;","$('quit').onclick=()=>{MP.on?MP.lobby():menu()};$('mpre').onclick=()=>MP.lobby();")
+r("$('go').onclick=()=>{snd.init();go(lvl)};","$('go').onclick=()=>{snd.init();if(!store.get('how1',0)){store.set('how1',1);how(()=>go(lvl));return}go(lvl)};")
+r("(r,i)=>{r.reset(12-i*.8,o[i]);","(r,i)=>{if(MP.on)i=r.slot;r.tk=null;r.reset(12-i*.8,o[i]);")
+r("PRE.push([player.look.body,e]);snd.init();","PRE.push([player.look.body,e]);snd.init();snd.play(SONG.drop-4.05);")
+r("lvl=i;store.set('lvl',i);showLv();show('menu')}","lvl=i;store.set('lvl',i);showLv();if(MP.room){MP.tell();show('menu','mp');MP.draw()}else show('menu')}")
+r("$('lback').onclick=()=>show('menu');","$('lback').onclick=()=>{MP.room?show('menu','mp'):show('menu')};")
+r("say(finP==0?'WINNER!':'YOU LIVED!',2)","say(finP==0?'WINNER!':'YOU LIVED!',2);if(finP==0)setTimeout(()=>speak(RL_[player.c.id][4]),1250)")
+r("function results(){player.bank();const pb=","function results(){player.bank();wrapUp();document.body.classList.toggle('online',MP.on);const SR=drawStand();finP=SR.me.place;const pb=")
+r("['Letters',WORD.slice(0,player.let)||'None yet'],['Wipeouts',String(player.falls)],['Mountain',LC.nm],","['Knockdowns',String(player.kos)],['Wipeouts',String(player.falls)],")
+r("show('res');state='res'}","show('res');$('res').firstElementChild.scrollTop=0;state='res';if(!MP.on&&SR.me.tr==0)setTimeout(()=>state=='res'&&speak(finP==0?'Double winner!':'Trick winner!'),1500)}")
+r("slow=.55;","slow=MP.on?1:.55;")
+r("snowP.step(dt);fire.step(dt);","snowP.step(dt);fire.step(dt);powStep(dt);tagStep();MP.step(dt);if(MP.on&&state=='res'&&(MP.st+=dt)>.6){MP.st=0;drawStand()}")
+r("const t=runT;txt(E.tm,","{let k=0;for(const q of rivals)if(q.score>r.score)k++;txt($('tpl'),PL[k]);txt($('mtl'),r.inf?'SUPER':r.un>0?'SUPER '+Math.ceil(r.un):'Super meter');const kb=state=='count'||(state=='run'&&runT<30&&this.seen<4);if(kb!==this.kbo)$('kb').classList.toggle('on',this.kbo=kb)}const t=runT;txt(E.tm,")
+r("txt(E.goal,g?g[1]+' '+g[0].toLocaleString():'Off the charts')","txt(E.goal,g?'Next: '+g[1]+' '+g[0].toLocaleString():'Off the charts')")
+# boot: invite links
+r("window.__g={LEVELS,","{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(c||q.has('online')){online();$('mpk').value=c;if(c){MP.err='Type a nickname, then tap Join.';MP.draw()}}}\n window.__g={MP,snd,knock,standings,pow,LEVELS,")

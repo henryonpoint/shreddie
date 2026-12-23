@@ -16,8 +16,18 @@ Neon Nowhere, Japan, the Swiss Alps and the Himalayas. Each has its own course, 
 | Jump | Hold Space, let go at the lip | Jump |
 | Grab | J | Grab |
 | Style | K | Style |
+| Hit the closest rider | H or F | Hit |
+| Boost | Shift | Boost |
 
-Land signature tricks to spell SHRED for endless boost.
+Fill the meter for super mode. Land signature tricks in super mode to spell SHRED and keep it for the whole run.
+
+## Race friends
+
+Tap **Race friends**, create a room and share the link or 4 letter code. Up to 6 players, with computer riders in the empty spots. Players meet through public relays, then connect to each other directly where their networks allow it. `source/test/net.html` checks the connection.
+
+## Audio
+
+The song "Shreddie's Slopes" is by Henry. Voices were generated with the open Kokoro voice model.
 
 ## What is here
 

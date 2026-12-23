@@ -250,4 +250,5 @@ r("WORD='STUPID'","WORD='SHRED'");r("this.let<6&&!this.inf","this.let<5&&!this.i
 r("FULL STUPID!","FULL SHRED!");r("[900000,'Stupid']","[900000,'Legend']");r("['Spell STUPID','Six signature","['Spell SHRED','Five signature")
 exec(open('/home/claude/v2/m4.py').read())
 exec(open('/home/claude/v2/m5.py').read())
+exec(open('/home/claude/v2/m6.py').read())
 open('/home/claude/v2/index.html','w').write(s)
