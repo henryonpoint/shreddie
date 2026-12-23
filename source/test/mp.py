@@ -32,6 +32,10 @@ with sync_playwright() as p:
     bd=B.evaluate("[__g.p.d,__g.p.u]");both(20)
     bd=B.evaluate("[__g.p.d,__g.p.u,__g.p.v]");A.evaluate("([d,u,v])=>{const p=__g.p;p.d=d;__g.setU(u-2.4);p.v=v;p.air=false;p.rail=null;p.crash=0;p.atkCd=0;p.y=__g.ground(d,u-2.4,1e9);__g.camReset()}",bd);B.evaluate("__g.p.inv=0;__g.p.un=0;__g.p.inf=false");both(3)
     A.keyboard.down('h');both(3);shot(A,'m_hit');A.keyboard.up('h');both(6);shot(B,'m_got');print('kos',A.evaluate('__g.p.kos'),'Leo falls',B.evaluate("[__g.p.falls,__g.p.crash>0,document.getElementById('toast').textContent]"))
+    ok=0
+    for q in range(5):
+        both(34);B.evaluate("()=>{const p=__g.p;p.inv=0;p.un=0;p.inf=false;p.crash=0;p.atk=0}");f0=B.evaluate('__g.p.falls');r=A.evaluate("()=>{const v=__g.riv.find(r=>r.nick=='Leo');v.inv=0;v.un=0;v.inf=false;v.crash=0;v.atk=0;return __g.knock(__g.p,v)}");both(6);f1=B.evaluate('__g.p.falls');ok+=(r and f1>f0);print('hit',q,'landed',r,'Leo falls',f0,'->',f1)
+    print('direct hits delivered',ok,'of 5')
     for g in(A,B):g.evaluate('__g.auto(true)')
     both(8);shot(A,'m_run')
     while A.evaluate('__g.st')!='res' or B.evaluate('__g.st')!='res':both(15)
