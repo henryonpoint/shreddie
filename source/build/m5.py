@@ -85,3 +85,29 @@ r("st:flakesSt},vertexShader:'varying vec2 v;","st:flakesSt,nd:PND},vertexShader
 r("texture2D(c,u)*w.z;","texture2D(c,u)*w.z;k.rgb*=mix(vec3(1.),vec3(.30,.34,.74),nd);")
 r("const PT=[","const PND={value:0};const PT=[")
 r("U.aur.value=LC.aur;","U.aur.value=LC.aur;PND.value=(LC.pd||0)*lerp(a.n,b.n,t);")
+# ================= TAPS THAT ALWAYS LAND, MOUNTAIN ON THE FRONT SCREEN =================
+r("document.addEventListener('touchmove',e=>{if(!e.target.closest?.('.pan'))e.preventDefault()},{passive:false});","""document.addEventListener('touchmove',e=>{if(state=='run'||state=='count')if(!e.target.closest?.('.pan'))e.preventDefault()},{passive:false});
+/* menus act the moment the finger lifts, even if it slid a little; the browser's own late click is then ignored */
+{let t=null,mute=0;const near_=(b,e,m)=>{const r=b.getBoundingClientRect();return e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m};
+ const find=e=>{const b=e.target.closest?.('button');if(b)return b.closest('#pad')?null:b;const g=e.target.closest?.('#pick,#lvls,.pan');return g?[...g.querySelectorAll('button')].find(q=>near_(q,e,7))||null:null};const off=()=>{t?.b.classList.remove('hit');t=null};
+ document.addEventListener('pointerdown',e=>{if(e.button||(t&&t.id!=e.pointerId&&performance.now()-t.at<1500))return;off();const b=find(e);if(b){t={b,id:e.pointerId,at:performance.now()};b.classList.add('hit')}},true);
+ document.addEventListener('pointerup',e=>{if(!t||t.id!=e.pointerId)return;const b=t.b;off();if(near_(b,e,30)&&b.isConnected){mute=performance.now()+600;b.onclick?.(e)}},true);
+ document.addEventListener('pointercancel',e=>{if(t&&t.id==e.pointerId)off()},true);
+ document.addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&performance.now()<mute){e.preventDefault();e.stopImmediatePropagation()}},true)}""")
+r('    <button id="go">Drop in</button>','    <button id="lv" aria-label="Change mountain"><span><small>Mountain</small><b id="lvn"></b></span><em>Change</em></button>\n    <button id="go">Drop in</button>')
+r("#go:active{background:#fff}","""#go:active,#go.hit{background:#fff}#chips button.hit{background:#fff}#chips button.hit canvas{filter:none}#lvls button.hit,.pan button.hit,#lv.hit{filter:brightness(1.3)}
+#lv{position:relative;height:62px;width:100%;transform:skewX(-10deg);background:#1c1b3a center 42%/cover;border:2px solid #ffffff55;overflow:hidden;text-align:left}
+#lv::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0a1eee 20%,#0b0a1e55 60%,#0b0a1ecc)}
+#lv>*{position:absolute;transform:skewX(10deg);font-style:normal}#lv>span{left:18px;top:7px}#lv small{display:block;font:500 13px/1.1 Kanit,sans-serif;color:#dfe3f5}#lv b{display:block;font:italic 900 26px/1.05 Kanit,sans-serif;white-space:nowrap;text-shadow:2px 2px 0 #0b0a1e}
+#lv em{right:16px;top:50%;translate:0 -50%;font:700 15px/30px Kanit,sans-serif;background:#fff;color:#0b0a1e;padding:0 13px}""")
+r("#go{height:44px;font-size:24px}","#go{height:44px;font-size:24px}#lv{height:44px}#lv>span{top:4px}#lv small{font-size:11px}#lv b{font-size:20px}#lv em{line-height:26px;font-size:13px}")
+r("$('go').onclick=()=>{snd.init();picker()};","$('go').onclick=()=>{snd.init();go(lvl)};$('lv').onclick=()=>{snd.init();picker()};")
+r("menu();picker()};$('quit')","menu();picker(true)};$('quit')")
+r("function picker(){const B=","let ride=false;const showLv=()=>{const l=LEVELS[lvl];$('lvn').textContent=l.nm;$('lv').style.backgroundImage=`url(lv_${l.id}.webp)`;const b=store.get(lvl?'best_'+l.id:'best',{})[CAST[sel].id];$('best').textContent=b?'Best here: '+b.toLocaleString():'No score here yet'};\nfunction picker(r=false){ride=r;const B=")
+r("c.onclick=()=>{snd.init();go(i)});","c.onclick=()=>{snd.init();if(ride)return go(i);lvl=i;store.set('lvl',i);showLv();show('menu')});")
+r("$('best').textContent=b?'Best: '+b.toLocaleString():'No score yet';lineup()}","showLv();lineup()}")
+r("e.code=='Enter'&&document.activeElement.tagName!='BUTTON')start()","e.code=='Enter'&&document.activeElement.tagName!='BUTTON'&&$('lvls').classList.contains('hide'))go(lvl)")
+r("$('load').style.opacity=0;","$('load').style.opacity=0;$('load').style.pointerEvents='none';")
+r("lineup();if(drop)start()}","lineup();if(drop)start()}") 
+r("@media(max-height:460px){#pick{gap:5px}","@media(max-aspect-ratio:1/1) and (max-height:700px){#bio{display:none}#mid{grid-template-columns:minmax(0,1fr)}#stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#pick{gap:7px}#nm{font-size:clamp(36px,11.5vw,60px)}#lv{height:54px}#lv>span{top:4px}#lv b{font-size:23px}#go{height:52px;font-size:27px}#row button{min-height:34px}#logo{width:min(72vw,36vh)}#pick{padding-bottom:8px}}\n@media(max-aspect-ratio:1/1) and (min-height:700px){#pick{gap:8px}#bio{min-height:3em}#lv{height:58px}#go{height:56px}}\n@media(max-height:460px){#bio{display:none}#mid{grid-template-columns:minmax(0,1fr)}#stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#logo{width:50vh!important;top:8px!important}#pick{gap:5px}")
+r("const D=land?5.2:5.9;mcam.position.set(0,1.35,-D);mcam.lookAt(0,land?1.16:1.47,0);","const sh=!land&&innerHeight<700,D=land?5.2:sh?6.3:5.9;mcam.position.set(0,1.35,-D);mcam.lookAt(0,land?1.16:sh?.98:1.3,0);")
