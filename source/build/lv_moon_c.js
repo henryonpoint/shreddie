@@ -1,0 +1,12 @@
+LEVELS.push((()=>{const mb=d=>ss(2560,2640,d);return LV_({id:'moon',moon:1,g:13,hop:13,rv:46,ry:17,ps:.4,pd:0,py:60,nm:'The Moon',tag:'Low gravity. Enormous air. The locals are green.',ac:'#7dffd8',len:4500,vb:2700,
+  cx:d=>58*Math.sin(d*.0036+.9)+20*Math.sin(d*.0089+.4),w:d=>27+5*Math.sin(d*.0052+1.4),sl:.3,roll:d=>10*Math.sin(d*.008-3.018),bump:d=>2.3*Math.sin(d*.04-2.526),
+  bk:d=>lerp(.05,.034,mb(d)),side:(d,s)=>lerp(lerp(-.5,.62,ss(.3,.75,noise(d*.003+(s>0?40:9),s>0?3.3:8.1))),.1,mb(d)),
+  cliffs:[[770,20],[1555,24],[2341,22],[3126,26],[3911,28]],seed:47,
+  crat:(()=>{let q=77;const rn=()=>(q=q*16807%2147483647)/2147483647,L=[];for(let d=40;d<4900;d+=62+rn()*50){const s=rn()<.5?-1:1,r=20+rn()*34;L.push([d,s*(48+r+rn()*rn()*120),r,r*(.2+rn()*.12)])}return L})(),
+  shorts:[{a:930,b:1150,s:1,h:10,n:'CHEESE CHUTE'},{a:1640,b:1860,s:-1,h:11,n:'DARK SIDE'},{a:3250,b:3440,s:1,h:9,n:'AIRLOCK ALLEY'}],
+  sheds:[{a:520,b:660,u:-16}],clear:[[1955,2180]],z:[1440,2560],zg:[1420,2600],nt:2560,village:0,zn:['','','Crystal Crater','Moon Base Party'],
+  tk:0,ob:0,rk:640,rkC:'#c9bdf2',rkS:1.1,dye:['#7a2cff','#19e3ff','#ff4fc3'],dR:[.62,.10,.95],dB:[.05,.80,.86],sT:[.90,.80,.90],rT:[1.0,.86,1.25],shC:['#5b5f8a','#ffb52e','#8d93c0'],
+  pano:['pano_moon_a','pano_moon_b','pano_moon_b'],aur:0,
+  gates:[[2,'DROP IN','#3a1a9a','#7dffd8',11],[1420,'CRYSTAL CRATER','#0f7a8a','#d8fffa',15],[2600,'MOON BASE PARTY','#1a0a4a','#ff6ad5',15],[4500,'YOU LANDED','#3a1a9a','#7dffd8',17]],
+  bb:[[190,1,'GRAVITY: MOSTLY OFF'],[430,-1,'NO AIR. BIG AIR.'],[880,-1,'IT IS NOT CHEESE'],[1200,1,'OK IT IS CHEESE'],[1580,1,'PLEASE STOP LICKING IT'],[1900,1,'EARTH IS OVERRATED'],[2250,-1,'IN SPACE, NO REFUNDS'],[2480,1,'LOST: ONE COW'],[2800,-1,'FIRST DRINK FLOATS'],[3180,-1,'PARK UFOS IN BACK'],[3560,1,'FOUND: ONE COW'],[3780,-1,'WE COME IN PIECES'],[4180,1,'WEIGH LESS. EAT MORE.']],
+  riff:[0,0,12,7,0,10,0,7,0,0,12,7,14,12,10,7],ch:[0,3,-2,5],lead:[36,39,43,46,48,51],lk:'sine'})})());

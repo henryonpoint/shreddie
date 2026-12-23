@@ -92,10 +92,27 @@ def pyramid(name,N,seed,W,H):
     snow=np.clip((50-sl+n(20,4,seed+9)*46)/9+.5,0,1)
     V=np.stack([X*W/2,Y*W/2,h],-1).reshape(-1,3).astype(np.float32); V[:,2][h.ravel()<1]=-30
     return [mesh_from(name,V,grid_faces(N),{'snow':snow.ravel(),'ice':np.zeros(N*N),'mat':np.zeros(N*N)})]
+def lunar(name,N,seed,W,H,peak):
+    # soft old mountains, beaten up by craters
+    x=np.linspace(-1,1,N,dtype=np.float32); X,Y=np.meshgrid(x,x); Z0=np.zeros_like(X); q=np.random.default_rng(seed)
+    n=lambda s,o,k: fbm(np.stack([X*s,Y*s,Z0+k*.37],-1).astype(np.float32),1.0,o,seed+k)-.5
+    U,Q_=X+n(3,3,1)*.16,Y+n(3,3,2)*.16; h=np.zeros_like(X)
+    for i in range(7 if peak else 9):
+        a,b=(0,0) if i==0 and peak else q.uniform(-.55,.55,2); R=q.uniform(.34,.55) if i else .62; A=1.0 if i==0 and peak else q.uniform(.25,.55); D=np.hypot(U-a,Q_-b)/R; h=np.maximum(h,A*np.clip(1-D**1.6,0,1)**1.5)
+    h=h+(1-np.abs(n(5,5,3)*2)*2.4)*.05*np.clip(h*3,0,1)+n(16,4,4)*.05*np.clip(h*4,0,1)
+    e=np.clip((1-np.hypot(X,Y))/.16,0,1); h=h*e
+    for i in range(60):
+        a,b=q.uniform(-.75,.75,2); R=q.uniform(.025,.06) if i>13 else q.uniform(.09,.2); D=np.hypot(X-a,Y-b)/R
+        h+=R*.62*np.where(D<1,(D*D-1)*1.05+.30*D**4,0)+R*.2*np.exp(-((D-1)/.22)**2)
+    h=np.maximum(h*e,0)*H/max(h.max(),1e-3); gy,gx=np.gradient(gaussian_filter(h,1.2),W/(N-1)); sl=np.degrees(np.arctan(np.hypot(gx,gy)))
+    snow=np.clip((47-sl+n(18,4,6)*40)/8+.5,0,1); V=np.stack([X*W/2,Y*W/2,h],-1).reshape(-1,3).astype(np.float32); V[:,2][h.ravel()<1]=-30
+    return [mesh_from(name,V,grid_faces(N),{'snow':snow.ravel(),'ice':np.zeros(N*N),'mat':np.zeros(N*N)})]
 def M_(k,*a): MS[k]=massif(k,*a)
 if LV=='japan':
     M_('footA','foot',640,21,4200,1050,True);M_('footB','foot',640,35,4200,850,True);M_('footC','foot',768,77,9000,1700,True)
     M_('massif','massif',768,14,9000,2300);MS['fuji']=fuji('fuji',1400,4,15000,3900)
+elif LV=='moon':
+    MS['pk']=lunar('pk',900,3,9000,2900,1);MS['pk2']=lunar('pk2',900,12,9000,2500,1);MS['rg']=lunar('rg',800,21,9000,1800,0);MS['footA']=lunar('footA',640,31,4200,560,0);MS['footB']=lunar('footB',640,44,4200,480,0)
 elif LV=='swiss':
     M_('footA','foot',640,21,4200,1050,True);M_('footB','foot',640,35,4200,850,True)
     MS['pyr']=pyramid('pyr',1400,19,9000,4400);M_('wall','wall',1024,8,9000,3300);M_('massif','massif',1024,52,9000,3300);M_('wall2','wall',768,41,9000,2900);M_('horn2','horn',768,27,9000,3300)
@@ -128,6 +145,10 @@ if LV=='japan':
     for k,az,r,s,sz,rot in [('massif',-40,19000,1.5,1.0,100),('massif',-95,18000,1.6,1.15,200),('massif',-150,17000,1.6,1.2,20),('massif',165,18000,1.6,1.1,300),('massif',110,17500,1.5,1.15,60),('massif',64,20000,1.5,.95,140)]: place(k,az,r,s,sz,rot,4,az<0)
     for i,az in enumerate(range(-172,180,30)):
         low=abs(((az-13)+180)%360-180)<34; place('footC',az+rs.uniform(-7,7),rs.uniform(8200,9800),rs.uniform(.8,1.05),(.42 if low else rs.uniform(.8,1.2)),rs.uniform(0,360),2,i%2==0)
+elif LV=='moon':
+    place('pk',-20,13500,1.4,1.25,30,3);place('pk2',26,14500,1.5,1.3,110,3)
+    for k,az,r,s,sz,rot in [('rg',2,17500,1.6,1.0,100),('pk2',-62,15000,1.5,1.35,60),('rg',-98,14500,1.6,1.5,140),('pk',-138,15500,1.5,1.3,190),('rg',178,15500,1.6,1.5,20),('pk2',138,15000,1.5,1.2,300),('rg',98,14500,1.6,1.5,-80),('pk',62,16500,1.5,1.1,10)]: place(k,az,r,s,sz,rot,3)
+    for i,az in enumerate(range(-172,180,26)): place(['pk','rg','pk2'][i%3],az+rs.uniform(-8,8),rs.uniform(25000,31000),2.4,rs.uniform(1.1,1.5),rs.uniform(0,360),4,i%2==0)
 elif LV=='swiss':
     place('pyr',12,12500,1.65,1.66,28,3)
     for k,az,r,s,sz,rot in [('massif',-42,15500,1.6,1.35,100),('wall',-92,14500,1.6,1.45,95),('massif',-138,14500,1.5,1.5,140),('wall2',178,16000,1.6,1.6,200),('horn2',132,15500,1.5,1.4,70),('wall',86,15500,1.6,1.4,-80),('massif',50,17500,1.6,1.25,10)]: place(k,az,r,s,sz,rot,3)
@@ -155,10 +176,10 @@ idx=np.arange(nr*na).reshape(nr,na); nx=np.roll(idx,-1,1)
 F=np.stack([idx[:-1],idx[1:],nx[1:],nx[:-1]],-1).reshape(-1,4)
 sn=np.clip((fbm(G,1/700,5,8)-.47)*5,0,1)
 inst([mesh_from('ground',G,F,{'snow':sn,'ice':np.zeros(len(G)),'mat':np.zeros(len(G))})],(0,0,0),0,(1,1,1),0,'ground')
-M=170000 if LV!='himal' else 2000
+M=170000 if LV not in('himal','moon') else 2000
 rr=np.sqrt(rs.uniform(1800**2,7500**2,M)); aa=rs.uniform(0,6.283,M)
 P=np.stack([rr*np.sin(aa),rr*np.cos(aa),np.zeros(M)],-1).astype(np.float32)
-P[:,2]=(fbm(P,1/1600,5,3)-.5)*420-46-(3000 if LV=='himal' else 0)
+P[:,2]=(fbm(P,1/1600,5,3)-.5)*420-46-(3000 if LV in('himal','moon') else 0)
 P=P[(fbm(P,1/700,5,8)<.50)&(fbm(P,1/300,3,12)>.45)]
 tv,tf=trees(P,rs.uniform(24,52,len(P)))
 inst([mesh_from('gt',tv,tf,{'snow':np.zeros(len(tv)),'ice':np.zeros(len(tv)),'mat':np.ones(len(tv))})],(0,0,0),0,(1,1,1),0,'gtrees')
@@ -183,6 +204,7 @@ sc.render.use_persistent_data=False
 SUNS={}
 SUNS.update({'a':(-72,30),'b':(-80,11),'c':(-64,30),'day':(-72,30),'sunset':(-80,11),'night':(-64,30)})
 if LV!='x': SUNS.update({'a':(-128,30),'b':(-112,13),'c':(-128,32)})
+if LV=='moon': SUNS['a']=(-104,24);SUNS['b']=(-122,16)
 if LV=='swiss': SUNS['a']=(-92,34)   # azimuth, elevation
 for n in sys.argv[3].split(','):
     az,el=map(math.radians,SUNS[n])

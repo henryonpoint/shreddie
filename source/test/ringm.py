@@ -1,0 +1,4 @@
+from t2 import *
+with sync_playwright() as p:
+    b,pg=page(p,300,200,False,1);pg.evaluate("localStorage.setItem('steep_how1','1');__g.choose(0)");pg.evaluate("__g.go(5,true)");pg.evaluate(STEP,[270,0])
+    print(pg.evaluate('''()=>{const g=__g,p=g.p,out=[];for(const v of[40,52])for(const J of[0,1])for(const r of g.RAMPS.filter(r=>r.m)){Object.assign(p,{air:false,rail:null,crash:0,flip:0,spin:0,v,vy:0,lag:0,d:r.d-45});g.setU(0);p.y=g.ground(p.d,0,1e9);p.lag=p.slopeV*v;const y0=g.ground(r.d-.1,0,1e9);const o=[v,J,r.d];let k=0,t=0;while(k<3&&t<900){t++;if(J)for(const q of['jump'])g.I[q]=p.d<r.d-1;if(J)g.K.Space=p.d<r.d-1?1:0;g.frame(1/60);if(p.d>r.d+[46,97,147][k]){o.push((p.y-y0).toFixed(1)+(p.air?'':'g')+' u'+p.u.toFixed(0)+' vy'+p.vy.toFixed(0));k++}}while(p.air&&t<2000){g.frame(1/60);t++}o.push('land '+(p.d-r.d|0));out.push(o.join(' | '))}return out.join('\\n')}'''))

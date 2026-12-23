@@ -1,0 +1,4 @@
+from t2 import *
+with sync_playwright() as p:
+    b,pg=page(p,300,200,False,1);pg.evaluate("localStorage.setItem('steep_how1','1');__g.choose(%s);__g.auto(true)"%sys.argv[1]);pg.evaluate("__g.go(5,true)");pg.evaluate(STEP,[240,0])
+    print(pg.evaluate('''()=>{const g=__g,R=g.RAMPS.filter(r=>r.m),out=[];let q=0,pd=0,air=0,t0=0,d0=0;for(let i=0;i<9000&&(g.st=='run'||g.st=='count');i++){const p=g.p,od=p.d,wa=p.air;g.frame(1/60);for(const r of R)for(const D of[45,97,147])if(od<r.d+D&&p.d>=r.d+D){out.push([r.d|0,D,p.air?1:0,+(p.x-(p.x-p.u)).toFixed(1),+(p.y-r.d*0-g.ground(r.d-.1,0,1e9)).toFixed(1),p.v|0].join(','))}if(!wa&&p.air){t0=g.t;d0=p.d}if(wa&&!p.air)if(g.t-t0>2)out.push('air '+(g.t-t0).toFixed(1)+'s '+((p.d-d0)|0)+'m from '+(d0|0))}return out.join('\\n')+'\\n'+[g.st,g.t,g.p.score,g.p.falls,g.p.names]}'''))

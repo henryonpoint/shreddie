@@ -1,0 +1,3 @@
+/* the moon: hard white sun and a black sky, then crystals, then neon */
+MOODS.push((()=>{const A={...DAY_,top:'#04021a',mid:'#0b0638',hor:'#2a1a7a',fog:'#3d2f8e',sun:'#fff6e8',si:1.2,am:'#5a4cc8',ak:.62,rc:'#9af6ff',hs:'#8a7cf0',hg:'#6a5ac8',hi:.95,dir:[-.66,.5,.42],n:.42,fd:.00095},B={...A,top:'#030218',mid:'#0a1048',hor:'#1f4a9a',fog:'#2f3f9a',sun:'#dff4ff',si:.95,am:'#4458c8',rc:'#7dffd8',hs:'#5f9cf0',hg:'#7a4ad8',dir:[-.6,.44,-.5],n:.62,fd:.0011},N={...NIGHT_,top:'#05021c',mid:'#1c0a56',hor:'#7a2ab0',fog:'#44238e',sun:'#d6c8ff',si:.8,am:'#5a40d0',ak:.68,rc:'#ff8ae0',hs:'#7a68f4',hg:'#a83ab8',dir:[.5,.6,.44],fd:.0012};return[{...A,d:-200},{...A,d:1150},{...B,d:1520},{...B,d:2200},{...N,d:2660,n:.85},{...N,d:9e3,n:.95}]})());
+LEVELS[5].pw=[1150,1600,9e4,9e5];
