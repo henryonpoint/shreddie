@@ -154,6 +154,20 @@ export const LOOKS={
 
 const FC=new Map();
 const SHM=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});
+/* hand shapes. each finger: knuckle, middle, tip bend, lean toward the thumb. then where the two thumb bones point: across, forward, out of the palm */
+const mixA=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),HS={
+ open:[.02,.1,.08,.2, 0,.1,.08,.05, .02,.12,.08,-.1, .04,.14,.1,-.27, .8,.58,.18, .72,.68,.1],
+ relax:[.26,.42,.22,.07, .36,.5,.26,.01, .46,.58,.3,-.04, .54,.62,.32,-.1, .5,.74,.46, .28,.88,.4],
+ fist:[1.42,1.66,.95,.0, 1.46,1.68,.95,.0, 1.48,1.68,.95,.0, 1.5,1.66,.95,.0, .22,.72,.66, -.72,.5,.48],
+ board:[1.12,.34,.16,.03, 1.16,.34,.16,0, 1.18,.36,.18,-.02, 1.2,.36,.18,-.05, .3,.3,.9, .1,.34,.94],
+ pole:[1.12,1.42,.8,.0, 1.2,1.46,.8,.0, 1.26,1.48,.82,.0, 1.3,1.48,.82,.0, .3,.62,.72, -.5,.62,.6],
+ hip:[.06,.2,.12,.1, .08,.24,.14,.03, .12,.28,.16,-.05, .16,.32,.18,-.13, .82,.45,.3, .78,.55,.28],
+ shaka:[1.42,1.66,.95,.0, 1.46,1.68,.95,.0, 1.46,1.66,.95,.0, .1,.12,.08,-.42, .97,.2,.1, .97,.22,.02],
+ horns:[.05,.12,.08,.12, 1.46,1.68,.95,0, 1.46,1.68,.95,0, .1,.12,.08,-.22, .2,.72,.66, -.74,.55,.4],
+ point:[.05,.1,.06,.05, 1.42,1.66,.95,0, 1.46,1.68,.95,0, 1.48,1.66,.95,0, .22,.72,.66, -.72,.5,.48],
+ peace:[.04,.1,.06,.2, .04,.1,.06,-.14, 1.46,1.68,.95,0, 1.48,1.66,.95,0, .1,.62,.76, -.8,.5,.35],
+ thumb:[1.42,1.66,.95,.0, 1.46,1.68,.95,.0, 1.48,1.68,.95,.0, 1.5,1.66,.95,.0, .98,.12,.12, 1,.02,-.12]};
+export{HS};
 export class Body{ // skinned rider
  constructor(data,id,hi=1){const D=data,LK=LOOKS[id],n=D.n,q=b64(D.pos,Uint16Array),p=new Float32Array(n*3),nb=b64(D.nor,Int8Array),nr=new Float32Array(n*3);for(let i=0;i<n;i++)for(let k=0;k<3;k++){const s=k==1?1:-1;p[i*3+k]=s*(D.min[k]+q[i*3+k]/65535*(D.max[k]-D.min[k]));nr[i*3+k]=s*nb[i*3+k]/127}
   const g=new T.BufferGeometry(),pt=b64(D.part,Uint8Array),hd=b64(D.head,Uint8Array),ao=b64(D.ao,Uint8Array),cv=b64(D.cv,Uint8Array),col=new Float32Array(n*3),fx=new Float32Array(n*4),c=D.parts.map(k=>new T.Color(LK.pal[k]||'#ffffff'));
@@ -179,6 +193,7 @@ export class Body{ // skinned rider
    const bend=(a,b,c)=>{const d=c.clone().sub(a).normalize(),e=b.clone().sub(a);return e.addScaledVector(d,-e.dot(d)).normalize()};const ep=bend(J['uarm'+s],J['larm'+s],J['hand'+s]);
    this.RF['uarm'+s]=this.fr(J['larm'+s].clone().sub(J['uarm'+s]),ep);this.RF['larm'+s]=this.fr(J['hand'+s].clone().sub(J['larm'+s]),ep);{const hd=J['mid'+s].clone().sub(J['hand'+s]).normalize(),ac=J['k5'+s].clone().sub(J['k2'+s]);let pm=V().crossVectors(hd,ac).normalize();if(pm.dot(J['tT'+s].clone().sub(J['hand'+s]))<0)pm.negate();this.RF['hand'+s]=this.fr(hd,pm);ac.normalize();this.HA=this.HA||{};const td=J['tT'+s].clone().sub(J['tA'+s]).normalize(),want=ac.clone().multiplyScalar(.75).addScaledVector(pm,.75).addScaledVector(hd,.35).normalize();
     const curl=ac.clone();if(V().crossVectors(curl,hd).dot(pm)<0)curl.negate();this.HA[s]={curl,th:V().crossVectors(td,want).normalize(),ta:td.angleTo(want),hd,pm}}
+   {const y=J['hy'+s],z=J['hz'+s],x=J['hx'+s];this.RF['wr'+s]=this.fr(J['hand'+s].clone().sub(J['larm'+s]),z.clone().applyQuaternion(Q().setFromUnitVectors(y.clone().normalize(),J['hand'+s].clone().sub(J['larm'+s]).normalize())));this.HB=this.HB||{};this.HB[s]={x,y,z,sp:V().crossVectors(y,x),t:J['t2'+s].clone().sub(J['t1'+s]).normalize(),f:[0,1,2,3].map(i=>{const d=J['f'+i+'b'+s].clone().sub(J['f'+i+'a'+s]).normalize();return{ax:V().crossVectors(d,z).normalize(),a:Math.atan2(d.dot(x),d.dot(y))}})}}
    this.RF['thigh'+s]=this.fr(J['shin'+s].clone().sub(J['thigh'+s]),V(0,0,-1));this.RF['shin'+s]=this.fr(J['foot'+s].clone().sub(J['shin'+s]),V(0,0,-1))}}
  level(k){if(k!=this.lv){this.lv=k;this.mesh.geometry=this.G[k];this.ink.geometry=this.G[k]}}
  /* painted expressions, cached per rider. paint() returns the texture only when it had to make it */
@@ -191,13 +206,17 @@ export class Body{ // skinned rider
  off(a,b,q){return this.J[b].clone().sub(this.J[a]).applyQuaternion(q)}
  ik(a,b,l1,l2,pole){const d=b.clone().sub(a);let L=d.length();const m=(l1+l2)*.998;if(L>m){b.copy(a).addScaledVector(d,m/L);L=m}L=Math.max(L,.05);d.normalize();const x=(l1*l1-l2*l2+L*L)/(2*L),h=Math.sqrt(Math.max(0,l1*l1-x*x)),p=pole.clone().addScaledVector(d,-pole.dot(d)).normalize();return[a.clone().addScaledVector(d,x).addScaledVector(p,h),p]}
  /* o:{d:finger direction,p:palm direction,g:grip 0..1} all in rider space */
- hand(S_,sg,h,fd,o,Qc){o=o||{};const f=fd.clone().normalize();let d=(o.d?o.d.clone():f.clone()).normalize();const an=f.angleTo(d),mx=1.05;if(an>mx)d=f.clone().lerp(d,mx/an).normalize();const pm=o.p||V(-sg*.45,-.85,.1).applyQuaternion(Qc);this.aim('hand'+S_,h,d,pm);const q=this.B['hand'+S_].quaternion,A=this.HA[S_],g=o.g??.35,rel=(a,b,qq)=>this.J[b].clone().sub(this.J[a]).applyQuaternion(qq);
-  const qa=q.clone().multiply(Q().setFromAxisAngle(A.curl,.08+g*1.25)),pa=h.clone().add(rel('hand'+S_,'fA'+S_,q));this.put('fA'+S_,pa,qa);const qb=qa.clone().multiply(Q().setFromAxisAngle(A.curl,.1+g*1.35));this.put('fB'+S_,pa.clone().add(rel('fA'+S_,'fB'+S_,qa)),qb);this.put('tA'+S_,h.clone().add(rel('hand'+S_,'tA'+S_,q)),q.clone().multiply(Q().setFromAxisAngle(A.th,A.ta*(o.t??(.15+g*.75)))))}
+ hand(S_,sg,h,fd,o,Qc,dt){o=o||{};const f=fd.clone().normalize();let d=(o.d?o.d.clone():f.clone()).normalize();const an=f.angleTo(d),mx=o.mx||1.05;if(an>mx)d=f.clone().lerp(d,mx/an).normalize();const pm=o.p||V(-sg*.45,-.85,.1).applyQuaternion(Qc);this.aim('hand'+S_,h,d,pm);this.aim('wr'+S_,h,f,pm.clone().applyQuaternion(Q().setFromUnitVectors(d,f)));const q=this.B['hand'+S_].quaternion,A=this.HB[S_];
+  /* shape: a named one, or open > relaxed > fist from the grip amount */
+  let T_=o.s?HS[o.s]:null;if(!T_){const g=o.g??.35;T_=g<.35?mixA(HS.open,HS.relax,g/.35):mixA(HS.relax,HS.fist,(g-.35)/.65)}else if(o.k!=null)T_=mixA(HS.relax,T_,o.k);
+  const C=this.HC=this.HC||{},c=C[S_]=C[S_]?mixA(C[S_],T_,1-Math.exp(-13*(dt||.016))):T_.slice(),J=this.J,rel=(a,b,qq)=>J[b].clone().sub(J[a]).applyQuaternion(qq);
+  for(let i=0;i<4;i++){const n=['a','b','c'].map(k=>'f'+i+k+S_),F=A.f[i];let qq=q.clone().multiply(Q().setFromAxisAngle(A.sp,c[i*4+3]-F.a)).multiply(Q().setFromAxisAngle(F.ax,c[i*4])),p=h.clone().add(rel('hand'+S_,n[0],q));this.put(n[0],p,qq);for(const k of[1,2]){p=p.clone().add(rel(n[k-1],n[k],qq));qq=qq.clone().multiply(Q().setFromAxisAngle(F.ax,c[i*4+k]));this.put(n[k],p,qq)}}
+  const td=k=>A.x.clone().multiplyScalar(c[k]).addScaledVector(A.y,c[k+1]).addScaledVector(A.z,c[k+2]).normalize(),q1=q.clone().multiply(Q().setFromUnitVectors(A.t,td(16))),p1=h.clone().add(rel('hand'+S_,'t1'+S_,q));this.put('t1'+S_,p1,q1);this.put('t2'+S_,p1.clone().add(rel('t1'+S_,'t2'+S_,q1)),q.clone().multiply(Q().setFromUnitVectors(A.t,td(19))))}
  /* s: hip V, yaw, fwd, side, twist, head{yaw,pitch,roll}, hL,hR V, handDir, feet:[{p:V ankle,q:Q}] */
  solve(s){const J=this.J,E=(p,y,r)=>Q().setFromEuler(new T.Euler(p,y,r,'YXZ'));const Qh=E(-s.fwd*.3,s.yaw-(s.ct||0),-s.side*.5+(s.ht||0)),Qc=E(-s.fwd,s.yaw+s.twist,-s.side),Qs=Qh.clone().slerp(Qc,.5);
   this.put('hips',s.hip,Qh);const sp=s.hip.clone().add(this.off('hips','spine',Qh)),ch=sp.clone().add(this.off('spine','chest',Qs)),nk=ch.clone().add(this.off('chest','neck',Qc));this.put('spine',sp,Qs);this.put('chest',ch,Qc);
   const Qd=E(s.head.pitch,s.head.yaw,s.head.roll),Qn=Qc.clone().slerp(Qd,.5);this.put('neck',nk,Qn);this.put('head',nk.clone().add(this.off('neck','head',Qn)),Qd);this.headP=this.B.head.position;
   for(const[S_,sg,h,ft]of[['L',-1,s.hL,s.feet[0]],['R',1,s.hR,s.feet[1]]]){const l=this[S_],cl=ch.clone().add(this.off('chest','clav'+S_,Qc));let sh=ch.clone().add(this.off('chest','uarm'+S_,Qc));const up=clamp((h.y-sh.y)*1.6,-.1,1);const Qk=Qc.clone().multiply(Q().setFromAxisAngle(V(0,0,1),sg*up*.42));this.put('clav'+S_,cl,Qk);sh=cl.clone().add(this.off('clav'+S_,'uarm'+S_,Qk));
-   const pl=((s.hO||{})[S_]?.e?.clone()||V(sg*.55,-.6,.75)).applyQuaternion(Qc),[e,p]=this.ik(sh,h,l.ua,l.fa,pl);this.aim('uarm'+S_,sh,e.clone().sub(sh),p);const fd=h.clone().sub(e);this.aim('larm'+S_,e,fd,p);this.hand(S_,sg,h,fd,(s.hO||{})[S_],Qc);
+   const pl=((s.hO||{})[S_]?.e?.clone()||V(sg*.55,-.6,.75)).applyQuaternion(Qc),[e,p]=this.ik(sh,h,l.ua,l.fa,pl);this.aim('uarm'+S_,sh,e.clone().sub(sh),p);const fd=h.clone().sub(e);this.aim('larm'+S_,e,fd,p);this.hand(S_,sg,h,fd,(s.hO||{})[S_],Qc,s.dt);
    const hp=s.hip.clone().add(this.off('hips','thigh'+S_,Qh)),kp=V(sg*(.22+(s.ko||0))+(s.kn||0),.12,-1).applyQuaternion(Q().setFromAxisAngle(UP,s.yaw)),an=ft.p.clone(),[k,kq]=this.ik(hp,an,l.th,l.sh,kp);this.aim('thigh'+S_,hp,k.clone().sub(hp),kq);this.aim('shin'+S_,k,an.clone().sub(k),kq);this.put('foot'+S_,an,ft.q)}}
 }
