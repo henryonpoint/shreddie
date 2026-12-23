@@ -2,7 +2,7 @@
 import json as _j
 _vj=open('/home/claude/tts/voice.json').read()
 # ---- sound: song + voice clips
-r("/* ---------- sound ---------- */","/* ---------- sound ---------- */\nconst VJ="+_vj.replace('\\','\\\\') .replace('\\\\"','\\"')+";\nconst SONG={drop:15.652,end:117.391};")
+r("/* ---------- helpers ---------- */","/* ---------- helpers ---------- */\nconst VJ="+_vj.replace('\\','\\\\') .replace('\\\\"','\\"')+";\nconst SONG={drop:15.652,end:117.391};")
 r("nx=0,st=0,nb;","nx=0,st=0,nb,raw={},buf={},song=null,sg=null,vsrc=null,duck=0;\n const dec=async k=>{if(!A||!raw[k]||buf[k])return;const a=raw[k];raw[k]=null;try{buf[k]=await A.decodeAudioData(a)}catch(e){console.warn('audio',k,e);return}if(k=='song')api.play(0)};")
 r(" return{get on(){return on},"," const api={get on(){return on},feed(k,ab){raw[k]=ab;dec(k)},\n play(off){if(!A||!buf.song)return;const t=A.currentTime;if(song){const o=song,g=sg;g.gain.setTargetAtTime(0,t,.03);setTimeout(()=>{try{o.stop()}catch{}g.disconnect()},250)}song=A.createBufferSource();song.buffer=buf.song;song.loop=true;song.loopStart=SONG.drop;song.loopEnd=SONG.end;sg=A.createGain();sg.gain.value=.86;song.connect(sg).connect(lp);song.start(t,Math.max(0,off))},\n voice(t){const m=VJ.m[t];if(!A||!buf.voice||!m)return false;if(vsrc)try{vsrc.stop()}catch{}const n=A.currentTime;vsrc=A.createBufferSource();vsrc.buffer=buf.voice;const g=A.createGain();g.gain.value=1.15;vsrc.connect(g).connect(out);vsrc.start(n,m[0],m[1]+.03);if(mus&&on){mus.gain.cancelScheduledValues(n);mus.gain.setTargetAtTime(.24,n,.03);mus.gain.setTargetAtTime(.5,n+m[1]*.9,.12)}return true},\n get dbg(){return{A:A?.state,song:!!song,buf:Object.keys(buf)}},")
 r("nx=A.currentTime+.1},","nx=A.currentTime+.1;dec('song');dec('voice')},")
@@ -69,3 +69,19 @@ r("const t=runT;txt(E.tm,","{let k=0;for(const q of rivals)if(q.score>r.score)k+
 r("txt(E.goal,g?g[1]+' '+g[0].toLocaleString():'Off the charts')","txt(E.goal,g?'Next: '+g[1]+' '+g[0].toLocaleString():'Off the charts')")
 # boot: invite links
 r("window.__g={LEVELS,","{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(c||q.has('online')){online();$('mpk').value=c;if(c){MP.err='Type a nickname, then tap Join.';MP.draw()}}}\n window.__g={MP,snd,knock,standings,pow,LEVELS,")
+# ================= THE ANNOUNCER GOT FUNNIER =================
+i=s.index("const LINES=");j=s.index("\n",i);s=s[:i]+"const LINES=VJ.l;"+s[j:]
+r("const KO={hit:['Knockdown!','Lights out!','Nap time!','Take a seat!','Delivered!'],got:['Payback!','Watch your back!']};","const KO={hit:VJ.ko,got:VJ.got};")
+r("n<callT&&p<callP)return;callT=n+900;","n<callT&&p<callP)return;callT=n+Math.max(900,((VJ.m[t]||[0,0])[1]-.1)*1000);")
+r("@keyframes pop{","#call.lg{font-size:clamp(26px,min(7.4vw,8.5vh),60px)}\n@keyframes pop{")
+r("E.call.textContent=t;","E.call.textContent=t;E.call.classList.toggle('lg',t.length>17);")
+# ================= THE CLOCK KEEPS RUNNING AFTER YOU FINISH =================
+r("runT=0,slow=1,","runT=0,clk=0,slow=1,")
+r("function sim(dt){const r=player;","function sim(dt){const r=player;if(state=='run'||state=='fin'||state=='res')clk+=dt;")
+r("cntN=0;runT=0;","cntN=0;runT=0;clk=0;")
+r("q.done=runT;q.bank()","q.done=clk;q.bank()")
+r("player.done=runT;finP=place()","player.done=clk;finP=place()")
+r("rivals.filter(r=>r.done?!(player.done&&player.done<r.done):!player.done&&r.d>player.d).length","rivals.filter(r=>r.done?!player.done||r.done<player.done:!player.done&&r.d>player.d).length")
+r("if(MP.on)return;let t=runT;","if(MP.on)return;let t=clk;")
+r("window.__g={MP,","window.__g={VJ,LINES,say,get clk(){return clk},")
+r("get p(){return player}","MP,get p(){return player}")
