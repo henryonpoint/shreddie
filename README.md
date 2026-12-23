@@ -38,7 +38,3 @@ The song "Shreddie's Slopes" is by Henry. Voices were generated with the open Ko
 No build step is needed to play or host it. Serve the folder with any static host. three.js loads from jsDelivr.
 
 Rider bodies are sculpted from the CC0 MakeHuman base mesh.
-
-## Credits
-
-Announcer and rider voices were performed with Pocket TTS by Kyutai (CC BY 4.0) from original synthetic voices, then edited.
