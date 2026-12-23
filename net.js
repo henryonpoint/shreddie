@@ -39,7 +39,7 @@ const NetCfg = (() => {
   const sim = (q.get('netsim') || '').split(',').map(Number);
   return {
     relay: q.get('relay') || '', transport: q.get('net') || '', rtc: q.get('rtc') !== '0', ice,
-    brokers: list(q.get('brokers')) || G.BFX_BROKERS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'],
+    brokers: list(q.get('brokers')) || G.BFX_BROKERS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt', 'wss://mqtt.eclipseprojects.io/mqtt'],
     simLatency: sim[0] || 0, simLoss: (sim[1] || 0) / 100,
   };
 })();
@@ -345,7 +345,7 @@ const NET = {
     bus.onmsg = (t, u8) => this._busMsg(t, u8);
     this.setStatus('connecting', 'Connecting through ' + bus.label.toLowerCase() + '...');
     const ok = await bus.start(this.myId, this.T('bye'), this._env(0, 1, new NetW().u8(NETC.BYE).done(), 0));
-    if (!ok) { bus.close(); this.setStatus('failed', 'Could not reach the ' + bus.label.toLowerCase() + '. Check the network, or use ?relay=ws://host:port or ?net=local.'); return false; }
+    if (!ok) { bus.close(); this.setStatus('failed', 'Could not reach the online service. Some school and office networks block it. Try home wifi or phone data.'); return false; }
     this.bus = bus; this.busKind = bus.kind;
     bus.sub(this.T('bye'));
     if (!this._pump) this._pump = setInterval(() => this.pump(), 15);
@@ -721,7 +721,7 @@ const NET = {
       for (const [id, l] of this.links) {
         const p = this.peers.get(id);
         if (p) { p.ping = l.ping; if (l.lastRx > p.lastSeen) p.lastSeen = l.lastRx; if (!l.rtc && p.transport === 'webrtc') p.transport = this.busKind; }
-        if (now - l.lastRx > 5000) this._peerGone(id, 'timed out');
+        if (now - l.lastRx > 30000) this._peerGone(id, 'timed out');
       }
       if ((this._rosterDirty && now - (this._rosterT || 0) > 250) || now - (this._rosterT || 0) > 1000) {
         this._rosterDirty = false; this._rosterT = now;
@@ -734,7 +734,7 @@ const NET = {
       if (hl && now - hl.lastRx < 1500) this._hostSeen = Math.max(this._hostSeen, hl.lastRx);
       if (this._election) {
         if (now - this._election.t > 8000) { this._election.tried.add(this._election.cand); this._elect(); }
-      } else if (this.hostId && now - this._hostSeen > 15000 && this.phase !== undefined && !this._joinRes) this._startElection('The host stopped answering');
+      } else if (this.hostId && now - this._hostSeen > 35000 && this.phase !== undefined && !this._joinRes) this._startElection('The host stopped answering');
       if ((this._joinRes || this._resume) && now - this._helloT > 900) {
         this._helloT = now;
         const extra = this._resume ? this._resumeInfo() : {};
