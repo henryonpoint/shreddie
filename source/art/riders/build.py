@@ -12,6 +12,8 @@ SPEC={
  'Shredder':dict(h=dict(face={'nose/nose-scale-depth-decr':.25,'cheek/*-cheek-bones-incr':.5,'chin/chin-prominent-incr':.35,'chin/chin-width-incr':.4},sex='male',race='african',muscle='maxmuscle',weight='minweight',mw=.8,head=1.18,foot=1.2,wid=1.11,fh=0.92,ck=0.06,sho=1.06,leg=1.12,hand=1.2),grow=0.18,off=0.03,fl=2.0,open=(.055,.1),vest=1,puff=1,crop=.01),
  'Queso':dict(h=dict(face={'head/head-square':.3,'chin/chin-prominent-incr':.4,'chin/chin-width-incr':.5,'nose/nose-scale-depth-decr':.3},sex='male',race='african',muscle='maxmuscle',weight='averageweight',mw=1.,head=1.17,foot=1.2,wid=1.09,fh=0.93,ck=0.05,sho=1.06,leg=1.08,hand=1.24),grow=0.09,off=0.018,fl=1.0,tall=1)}
 SPEC['Juannie']=dict(h=dict(face={'chin/chin-prominent-incr':.25,'chin/chin-width-incr':.2,'cheek/*-cheek-bones-incr':.45,'nose/nose-scale-depth-decr':.3,'nose/nose-volume-decr':.15},sex='male',race='asian',muscle='averagemuscle',weight='averageweight',mw=.8,head=1.2,foot=1.24,wid=1.09,fh=0.93,ck=0.05,sho=1.04,leg=1.10,hand=1.18),grow=0.2,off=0.034,fl=1.45,puff=1,crop=.01)
+SPEC['Ollie']=dict(h=dict(face={'chin/chin-prominent-incr':.45,'chin/chin-width-incr':.2,'cheek/*-cheek-bones-incr':.55,'nose/nose-scale-depth-decr':.2,'nose/nose-point-up':.3},sex='male',race='caucasian',muscle='averagemuscle',weight='minweight',mw=.8,head=1.2,foot=1.24,wid=1.11,fh=0.92,ck=0.06,sho=1.05,leg=1.12,hand=1.18),grow=0.17,off=0.028,fl=1.9,open=(.06,.115),crop=.0)
+SPEC['Gaku']=dict(h=dict(face={'chin/chin-prominent-incr':.35,'chin/chin-width-incr':.45,'cheek/*-cheek-bones-incr':.35,'nose/nose-scale-depth-decr':.1},sex='male',race='caucasian',muscle='maxmuscle',weight='averageweight',mw=.62,head=1.18,foot=1.24,wid=1.08,fh=0.94,ck=0.05,sho=1.05,leg=1.10,hand=1.18),grow=0.15,off=0.026,fl=1.0,tall=1,crop=.0)
 PART=['skin','jacket','trim','pants','boot','glove','hair','hat','lens','frame','eye','metal','sole','scarf','shirt','strap','gold','fur','hair2','pad','pack']
 id_=sys.argv[1];sp=SPEC[id_];t0=time.time()
 V,VT,F,FT,G,W,J=human(**sp['h']);g.reset()
@@ -183,6 +185,8 @@ rng=np.random.default_rng(4)
 mouth=np.array([0,ey-.075,hf])
 exec(open('/home/claude/art/src/fit.py').read())
 exec(open('/home/claude/art/src/looks.py').read())
+if id_=='Gaku':exec(open('/home/claude/art/src/shared.py').read());exec(open('/home/claude/art/src/gaku.py').read())
+if id_=='Ollie':exec(open('/home/claude/art/src/ollie.py').read())
 if id_=='Juannie':exec(open('/home/claude/art/src/juannie.py').read())
 print('gear',time.time()-t0,len(parts))
 # ---------- merge, decimate, bake ao/cavity, skin, export
