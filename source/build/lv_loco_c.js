@@ -1,0 +1,13 @@
+LEVELS.push((()=>{const rg=d=>ss(1500,1660,d)*(1-ss(2600,2760,d));return LV_({id:'loco',wild:1,hop:9,fast:7,ps:.42,py:-420,nm:'El Loco',tag:'Experts only. Straight down. Bring clean underwear.',ac:'#ff4a12',len:4400,
+  cx:d=>40*Math.sin(d*.0047+.6)+18*Math.sin(d*.0112+2.1),w:d=>26+4*Math.sin(d*.006+.7),sl:.62,roll:d=>9*Math.sin(d*.0081+1.2),bump:d=>1.6*Math.sin(d*.046),
+  bk:d=>lerp(.06,.034,rg(d)),side:(d,s)=>lerp(lerp(.2,1.7,ss(.2,.7,noise(d*.0042+(s>0?40:9),s>0?3.3:8.1))),-1.1-.4*noise(d*.006,s*3+20),rg(d)),
+  cliffs:[[560,42],[1180,58],[1760,50],[2420,72],[2990,62],[3640,95]],seed:66,
+  shorts:[{a:860,b:1080,s:-1,h:12,n:'BAD IDEA'},{a:2060,b:2300,s:1,h:12,n:'WORSE IDEA'},{a:3270,b:3500,s:-1,h:11,n:'CHICKEN RUN'}],
+  sheds:[],clear:[],z:[1480,2760],zg:[1480,2780],nt:2780,village:0,zn:['','','The Nope','Hot Sauce'],ramps:[],
+  rails:[[960,6,1050,12,2],[1500,-8,1600,2,3],[2110,-10,2220,-2,2],[2790,8,2880,-4,4],[3320,2,3420,12,3],[4090,-9,4200,6,5]],
+  gey:[[1630,8],[2230,-9],[2320,5],[2740,-7],[2900,9],[3330,-8],[3480,3],[3590,-11],[4040,10],[4130,-3],[4260,8],[4320,-9]],
+  tk:0,ob:0,rk:1050,rkC:'#ffd8b0',rkS:1.75,dye:['#ff3a12','#ffb400','#ffd83a'],dR:[1,.24,.02],dB:[1,.66,.05],rT:[1.35,.86,.78],sT:null,
+  pano:['pano_loco_a','pano_loco_b','pano_loco_b'],aur:0,lava:1,
+  gates:[[2,'DROP IN','#ff4a12','#ffe600',11],[1480,'THE NOPE','#2a0f3a','#ff8a1a',15],[2780,'HOT SAUCE','#c8140a','#ffe600',15],[4400,'YOU LIVED?!','#ff4a12','#ffe600',17]],
+  bb:[[170,1,'TURN BACK'],[400,-1,'STEEPER THAN IT LOOKS'],[500,1,'THE FLOOR ENDS HERE'],[930,1,'WE TOLD YOU'],[1130,-1,'NOPE NOPE NOPE'],[1700,1,'PARACHUTES: SOLD OUT'],[1980,-1,'ASK A CHICKEN'],[2370,1,'LAST CHANCE TO CRY'],[2640,-1,'MILD. MEDIUM. MOUNTAIN.'],[2940,1,'DO NOT TOUCH THE LAVA'],[3200,1,'LAWYERS LOVE THIS ONE'],[3590,1,'BIGGEST DROP ON EARTH*'],[3960,-1,'*WE DID NOT CHECK'],[4240,1,'KNEES NOT INCLUDED']],
+  riff:[0,12,0,0,1,0,12,1,0,0,13,12,8,7,5,1],ch:[0,1,0,-2],lead:[36,37,40,43,44,48],lk:'sawtooth'})})());

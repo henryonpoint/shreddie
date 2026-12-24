@@ -3,7 +3,7 @@ from lab import *
 import mixdown as M,subprocess
 from kokoro_onnx import Kokoro
 K=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin');V=K.get_voice_style;v=V('bm_george')*.5+V('bm_fable')*.5
-A={'Full marks!':'Full marks! Now go and race somebody!','Once more, with feeling!':'Once more, with feeling!'}
+A={'The Nope': 'Welcome to The Nope!', 'Hot Sauce': 'Hot Sauce! Mind the lava!', 'BAD IDEA!': 'Bad idea!', 'WORSE IDEA!': 'Ooh, worse idea!', 'CHICKEN RUN!': 'Chicken run!', 'Hot sauce!': 'Hot sauce!', 'Spicy landing ahead!': 'Spicy landing ahead!', 'Oh no no no no!': 'Oh no, no, no, no, no!', 'Tell my mother I was brave!': 'Tell my mother I was brave!'}
 o=json.load(open('voice.json'));w,_=sf.read('voice.wav');sr=24000;out=[w]
 for k,t in A.items():
     if k in o['m']:continue

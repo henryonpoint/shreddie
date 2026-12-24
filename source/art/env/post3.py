@@ -25,6 +25,8 @@ PAL.update({
 'aspen_a':dict(snow=['fffdf6','dbe8fb','6a9cec','3060c8','1d4499'],rockA=['d88a78','a2536a','5c3468','2f1f50'],rockB=['e8b49c','b0707c','664078','33245a'],rockC=['c4685c','8c3c58','4c2a5c','281a48'],tree=['e8b83a','9a8a3c','2c6250','124238'],haze='a2d4f8',mist='eaf6ff',ink='140c3a',hz=.72,D=40000.,mistA=.8),
 'aspen_b':dict(snow=['ffd9a8','ff94a0','a85cc0','5a3ea4','37267c'],rockA=['ff8a62','c64a5e','662c70','341a52'],rockB=['ffb07e','d4667a','76387e','3a1e5c'],rockC=['f06e50','a83a58','542464','2a1648'],tree=['c88a3a','6e4a50','2e2a54','191642'],haze='f59ab0',mist='ffc4b4',ink='1e0a3a',hz=.72,D=36000.,mistA=.85),
 'himal_a':dict(snow=['ffffff','dbe9fb','5f93e6','2654b8','143a88'],rockA=['caa27a','8c6e62','43487c','1e2550'],rockB=['a89a94','6c6a88','30407c','182854'],rockC=['dcb07c','a07660','4c4070','241f4c'],tree=['4f8a6a','23616a','12414f','0b2a3d'],haze='8cc4f2',mist='f2f9ff',ink='081036',hz=.62,D=46000.,mistA=1.),
+'loco_a':dict(snow=['fff4d8','ffd9a0','ff9a5a','d8503a','7a2250'],rockA=['e08a4a','a8482c','5e2038','2c0f30'],rockB=['c8643a','7e3040','42183c','200c2c'],rockC=['f0a860','c05a30','6a2438','300f30'],tree=['8a4a4a','5a2a40','341a38','1c0e28'],haze='ff9a4a',mist='ffd08a',ink='240620',hz=.5,D=46000.,mistA=1.),
+'loco_b':dict(snow=['d89ac0','96509a','5a2a78','34184e','1c0c34'],rockA=['8a3448','501a3a','2a0f2c','14061c'],rockB=['6a2848','3a1638','200c28','100418'],rockC=['a84440','5e2038','300f2c','16061c'],tree=['4a2440','2e1630','1c0c24','100618'],haze='8a2440',mist='ff5a2a',ink='12021a',hz=.55,D=38000.,mistA=.9),
 'himal_b':dict(snow=['ffe6b0','ff9c74','8a58c4','4638a0','2a2274'],rockA=['f0905a','a85450','4a2c74','22164a'],rockB=['d87c68','8a4478','3a2874','1a1244'],rockC=['ffa45a','c05c50','542c6c','281644'],tree=['8a4a68','3f2a5e','251b4a','150f34'],haze='c884c0',mist='ffc8b0',ink='160830',hz=.68,D=38000.,mistA=1.)})
 def load(n):
     f=OpenEXR.File(f'/home/claude/art/envA/{n}.exr'); c={}
@@ -63,7 +65,7 @@ def process(name,outpath,W=4096,H=1024):
     # ---- snow / rock decision
     sv=snowA+(streak-.5)*1.7+(patch-.5)*.9+(fine-.5)*.5+(nzv-.62)*.55
     sv+=np.where(layer<1.5,-.10,0.06)+ss(1500,4200,P[...,2])*.18
-    sv=np.maximum(sv,ice*1.3)+(.17 if name.startswith('himal') else 0)
+    sv=np.maximum(sv,ice*1.3)+(.17 if name.startswith(('himal','loco')) else 0)
     ft=(layer>.5)&(layer<1.5)
     sv=np.where(ft,sv-.75+ss(380,900,P[...,2]+(big-.5)*500)*.8,sv)
     sv=np.where(layer<.5,snowA*1.2+(fine-.5)*.5+.05,sv)
@@ -107,7 +109,7 @@ def process(name,outpath,W=4096,H=1024):
     tc=tc*(1+(clump-.5)*.9)[...,None]; tc=mix(tc,T[3],ss(.47,.40,clump)*.5)
     if name not in('night','japan_c'): tc=mix(tc,S[1]*.9,ss(.62,.68,fine)*ss(.2,.4,l)*.5)
     col=mix(col,tc,tree.astype(np.float32))
-    if name.startswith('himal'):   # sea of cloud
+    if name.startswith(('himal','loco')):   # sea of cloud
         gd=(layer<.5)&solid; cl=np.empty((h,w,3),np.float32); cl[:]=S[2]*.35+hx(Q['mist'])*.65; cl=mix(cl,S[1]*.5+hx(Q['mist'])*.5,ss(.18,.22,l)); cl=mix(cl,S[0],ss(.46,.50,l)); cl=mix(cl,S[2]*.6+hx(Q['mist'])*.4,ss(.45,.3,nzv))
         col=mix(col,cl,gd.astype(np.float32)); ft=ft|gd; tree=tree|gd
     # ---- hatching & cracks (ink on rock)
@@ -147,7 +149,7 @@ def process(name,outpath,W=4096,H=1024):
     thick=np.where(nz(1/600,2,11)>.52,bigger,big_)*np.where((d<13000)&(layer>1.5),1,.0)
     line=np.clip(lnd*.8+thick*.95+lnm*1.0+cre*.45*ss(.4,.6,fine),0,1)
     line=cv2.GaussianBlur(line.astype(np.float32),(0,0),.55)
-    line*=np.where(tree,.2,np.where(ft,.6,1))*(np.where(layer<.5,.0,1) if name.startswith('himal') else 1)
+    line*=np.where(tree,.2,np.where(ft,.6,1))*(np.where(layer<.5,.0,1) if name.startswith(('himal','loco')) else 1)
     col=mix(col,ink,np.clip(line*np.clip(1.1-d/48000,.35,1),0,1)*solid)
     # ---- aerial perspective and valley mist
     el=np.degrees(np.arctan2(P[...,2]-1100,np.hypot(P[...,0],P[...,1])))
@@ -162,9 +164,9 @@ def process(name,outpath,W=4096,H=1024):
     top=np.full((h,w),0,np.float32); top[solid]=fbm(xy[solid],1/1100,3,13)
     bil=nz((1/420,1/420,1/240),3,14)
     mtop=(top-.5)*900+(bil-.5)*260+np.clip((d-3000)*.055,0,900)
-    if name.startswith('himal'): mtop=mtop*1.2+620
+    if name.startswith(('himal','loco')): mtop=mtop*1.2+620
     mist=ss(90,-30,P[...,2]-mtop)*.55+ss(700,-200,P[...,2]-mtop)*.45
-    mist*=ss(3200,7500,d)*Q['mistA']*solid*(np.where(layer<.5,.0,1) if name.startswith('himal') else 1)
+    mist*=ss(3200,7500,d)*Q['mistA']*solid*(np.where(layer<.5,.0,1) if name.startswith(('himal','loco')) else 1)
     mc=hx(Q['mist'])
     col=mix(col,mc*(1+(ss(-120,40,P[...,2]-mtop)*.07-.02))[...,None],mist)
     # grain + paint mottling

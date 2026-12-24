@@ -149,6 +149,9 @@ elif LV=='moon':
     place('pk',-20,13500,1.4,1.25,30,3);place('pk2',26,14500,1.5,1.3,110,3)
     for k,az,r,s,sz,rot in [('rg',2,17500,1.6,1.0,100),('pk2',-62,15000,1.5,1.35,60),('rg',-98,14500,1.6,1.5,140),('pk',-138,15500,1.5,1.3,190),('rg',178,15500,1.6,1.5,20),('pk2',138,15000,1.5,1.2,300),('rg',98,14500,1.6,1.5,-80),('pk',62,16500,1.5,1.1,10)]: place(k,az,r,s,sz,rot,3)
     for i,az in enumerate(range(-172,180,26)): place(['pk','rg','pk2'][i%3],az+rs.uniform(-8,8),rs.uniform(25000,31000),2.4,rs.uniform(1.1,1.5),rs.uniform(0,360),4,i%2==0)
+elif LV=='loco':
+    for k,az,r,s,sz,rot in [('horn',-34,14500,1.7,2.0,100),('horn',-58,13500,1.3,2.5,30),('wall',-84,14500,1.8,2.1,60),('massif',-118,14000,1.8,2.2,140),('wall2',-155,15000,1.7,2.2,170),('horn',172,14500,1.8,2.2,200),('massif2',132,15500,1.8,1.9,70),('wall',92,14500,1.8,2.1,-80),('horn',58,13500,1.4,2.4,10),('massif',36,15500,1.6,1.8,10)]: place(k,az,r,s,sz,rot,3,az<0)
+    for i,az in enumerate(range(-172,180,22)): place(['wall','horn','massif','wall2'][i%4],az+rs.uniform(-8,8),rs.uniform(26000,32000),2.6,rs.uniform(1.2,1.5) if abs(az)<24 else rs.uniform(2.2,3.0),rs.uniform(0,360),4,i%2==0)
 elif LV=='swiss':
     place('pyr',12,12500,1.65,1.66,28,3)
     for k,az,r,s,sz,rot in [('massif',-42,15500,1.6,1.35,100),('wall',-92,14500,1.6,1.45,95),('massif',-138,14500,1.5,1.5,140),('wall2',178,16000,1.6,1.6,200),('horn2',132,15500,1.5,1.4,70),('wall',86,15500,1.6,1.4,-80),('massif',50,17500,1.6,1.25,10)]: place(k,az,r,s,sz,rot,3)
@@ -161,7 +164,7 @@ else:
     place('massif2',14,14500,2.5,1.9,20,3)
     for k,az,r,s,sz,rot in [('horn',-26,15500,1.7,1.7,100),('wall',-66,14500,1.8,1.75,60),('massif',-108,14000,1.8,1.9,140),('wall2',-150,15000,1.7,1.9,170),('horn',172,14500,1.8,1.8,200),('massif2',130,15500,1.8,1.6,70),('wall',88,14500,1.8,1.8,-80),('massif',52,16500,1.8,1.75,10)]: place(k,az,r,s,sz,rot,3,az<0)
     for i,az in enumerate(range(-172,180,22)): place(['wall','horn','massif','wall2'][i%4],az+rs.uniform(-8,8),rs.uniform(26000,32000),2.6,rs.uniform(1.8,2.4),rs.uniform(0,360),4,i%2==0)
-if LV!='himal':
+if LV not in('himal','loco'):
   for i,az in enumerate(np.arange(-180,180,24)):
     low=abs(((az-10)+180)%360-180)<28
     place('footA' if i%2 else 'footB',az+rs.uniform(-6,6),rs.uniform(3600,4700),rs.uniform(.85,1.05),rs.uniform(.35,.5) if low else rs.uniform(.7,1.05),rs.uniform(0,360),1,rs.random()<.5)
@@ -170,16 +173,16 @@ nr,na=260,1440
 r=np.geomspace(300,48000,nr); a=np.linspace(0,2*math.pi,na,endpoint=False)
 R,A=np.meshgrid(r,a,indexing='ij'); G=np.stack([R*np.sin(A),R*np.cos(A),np.zeros_like(R)],-1).reshape(-1,3).astype(np.float32)
 G[:,2]=(fbm(G,1/1600,5,3)-.5)*420-40
-if LV=='himal':
+if LV in('himal','loco'):
     b=lambda s,k: np.sqrt(np.clip(1-(2*np.abs(fbm(G,s,2,k)-.5)*2.1)**2,0,1)); G[:,2]=330+b(1/2600,3)*330+b(1/900,6)*190+b(1/330,9)*70
 idx=np.arange(nr*na).reshape(nr,na); nx=np.roll(idx,-1,1)
 F=np.stack([idx[:-1],idx[1:],nx[1:],nx[:-1]],-1).reshape(-1,4)
 sn=np.clip((fbm(G,1/700,5,8)-.47)*5,0,1)
 inst([mesh_from('ground',G,F,{'snow':sn,'ice':np.zeros(len(G)),'mat':np.zeros(len(G))})],(0,0,0),0,(1,1,1),0,'ground')
-M=170000 if LV not in('himal','moon') else 2000
+M=170000 if LV not in('himal','moon','loco') else 2000
 rr=np.sqrt(rs.uniform(1800**2,7500**2,M)); aa=rs.uniform(0,6.283,M)
 P=np.stack([rr*np.sin(aa),rr*np.cos(aa),np.zeros(M)],-1).astype(np.float32)
-P[:,2]=(fbm(P,1/1600,5,3)-.5)*420-46-(3000 if LV in('himal','moon') else 0)
+P[:,2]=(fbm(P,1/1600,5,3)-.5)*420-46-(3000 if LV in('himal','moon','loco') else 0)
 P=P[(fbm(P,1/700,5,8)<.50)&(fbm(P,1/300,3,12)>.45)]
 tv,tf=trees(P,rs.uniform(24,52,len(P)))
 inst([mesh_from('gt',tv,tf,{'snow':np.zeros(len(tv)),'ice':np.zeros(len(tv)),'mat':np.ones(len(tv))})],(0,0,0),0,(1,1,1),0,'gtrees')
