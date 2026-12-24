@@ -1,0 +1,8 @@
+LEVELS.push(LV_({id:'park',free:1,nm:'Practice Park',tag:'Free run. No rivals, no clock, no pressure.',ac:'#ffd21a',len:2800,
+  cx:d=>22*Math.sin(d*.0032+.4),w:d=>27,sl:.29,roll:d=>1.5*Math.sin(d*.006),bump:()=>0,bk:()=>.05,side:(d,s)=>lerp(-.35,.7,ss(.25,.7,noise(d*.003+(s>0?40:9),s>0?3.3:8.1))),
+  cliffs:[[2400,20]],seed:9,shorts:[],sheds:[],clear:[],zg:[1e8,1e9],nt:1e9,zn:['','','',''],
+  ramps:[[340,-13,9,14,3.4],[340,0,9,14,3.4],[340,13,9,14,3.4],[610,-12],[610,12],[610,0],[880,-12,10,16,5.8],[880,0,10,16,5.8],[880,12,10,16,5.8],[1150,-12],[1150,0],[1150,12],[1770,-12],[1770,0],[1770,12],[2120,-12,10,16,5.8],[2120,0,10,16,5.8],[2120,12,10,16,5.8]],
+  rails:[[1395,-11,1465,-11,0],[1395,0,1465,0,0],[1395,11,1465,11,0],[1535,-11,1615,-3,2],[1535,11,1615,4,0],[1862,-12,1942,-12,0],[1862,0,1942,0,1],[1862,12,1942,12,0]],
+  tk:.55,ob:0,rk:120,rkC:'#fff',dye:['#ffb400','#19b8ff','#ff3d7f'],dR:[1,.56,.02],dB:[.04,.52,.95],pano:['pano_aspen_a','pano_aspen_a','pano_aspen_a'],aur:0,
+  gates:[[2,'PRACTICE PARK','#ffd21a','#2a1290',11],[232,'JUMP','#19b8ff','#ffffff',12],[500,'SPIN','#ff3d7f','#ffffff',12],[770,'FLIP','#7a3cff','#ffe600',12],[1040,'GRAB','#18b86a','#ffffff',12],[1310,'GRIND','#ff7a1a','#ffffff',12],[1680,'COMBO','#ff3d7f','#ffe600',12],[2010,'SUPER MODE','#2a1290','#7dffd8',12],[2290,'BIG AIR','#19b8ff','#ffe600',13],[2800,'AGAIN','#ffd21a','#2a1290',15]],
+  bb:[[130,1,'NOBODY IS WATCHING'],[430,-1,'KNEES: STILL BENDY'],[700,1,'DIZZY IS NORMAL'],[970,-1,'THE FLOOR IS SOFT-ISH'],[1240,1,'HOLD ON TO SOMETHING'],[1650,-1,'RAILS LOVE YOU BACK'],[1990,1,'AND ANOTHER ONE'],[2240,-1,'TELL YOUR MOM TO LOOK'],[2620,1,'YOU ARE BASICALLY PRO']]}));
