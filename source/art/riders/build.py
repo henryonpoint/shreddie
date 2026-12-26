@@ -14,9 +14,15 @@ SPEC={
 SPEC['Juannie']=dict(h=dict(face={'chin/chin-prominent-incr':.25,'chin/chin-width-incr':.2,'cheek/*-cheek-bones-incr':.45,'nose/nose-scale-depth-decr':.3,'nose/nose-volume-decr':.15},sex='male',race='asian',muscle='averagemuscle',weight='averageweight',mw=.8,head=1.2,foot=1.24,wid=1.09,fh=0.93,ck=0.05,sho=1.04,leg=1.10,hand=1.18),grow=0.2,off=0.034,fl=1.45,puff=1,crop=.01)
 SPEC['Ollie']=dict(h=dict(face={'chin/chin-prominent-incr':.45,'chin/chin-width-incr':.2,'cheek/*-cheek-bones-incr':.55,'nose/nose-scale-depth-decr':.2,'nose/nose-point-up':.3},sex='male',race='caucasian',muscle='averagemuscle',weight='minweight',mw=.8,head=1.2,foot=1.24,wid=1.11,fh=0.92,ck=0.06,sho=1.05,leg=1.12,hand=1.18),grow=0.17,off=0.028,fl=1.9,open=(.06,.115),crop=.0)
 SPEC['Gaku']=dict(h=dict(face={'chin/chin-prominent-incr':.35,'chin/chin-width-incr':.45,'cheek/*-cheek-bones-incr':.35,'nose/nose-scale-depth-decr':.1},sex='male',race='caucasian',muscle='maxmuscle',weight='averageweight',mw=.62,head=1.18,foot=1.24,wid=1.08,fh=0.94,ck=0.05,sho=1.05,leg=1.10,hand=1.18),grow=0.15,off=0.026,fl=1.0,tall=1,crop=.0)
+SPEC['BigH']=dict(h=dict(face={'head/head-fat-incr':.15,'head/head-square':.45,'chin/chin-width-incr':1.,'chin/chin-prominent-incr':.45,'chin/chin-bones-incr':.8,'cheek/*-cheek-bones-incr':.5,'cheek/*-cheek-volume-incr':.2,'nose/nose-volume-incr':.55,'nose/nose-scale-depth-decr':.1,'neck/neck-scale-horiz-incr':.5,'stomach/stomach-pregnant-incr':.62,'torso/torso-scale-horiz-incr':.75,'torso/torso-scale-depth-incr':.5},sex='male',race='caucasian',muscle='averagemuscle',weight='maxweight',mw=1.12,head=1.17,foot=1.28,wid=1.05,fh=1.0,ck=0.03,sho=1.16,leg=1.09,hand=1.3),grow=0.10,off=0.028,fl=1.35,crop=.0)
 PART=['skin','jacket','trim','pants','boot','glove','hair','hat','lens','frame','eye','metal','sole','scarf','shirt','strap','gold','fur','hair2','pad','pack']
 id_=sys.argv[1];sp=SPEC[id_];t0=time.time()
 V,VT,F,FT,G,W,J=human(**sp['h']);g.reset()
+if id_=='BigH': # JAW: corners you could hang a coat on
+    _e=(joint(V,SK['bones']['eye.L']['head'])+joint(V,SK['bones']['eye.R']['head']))/2;_m=(joint(V,SK['bones']['oris01']['tail'])+joint(V,SK['bones']['oris05']['tail']))/2;_d=_e[1]-_m[1];_k=W[:,BN.index('head')];_t=(_m[1]-V[:,1])/_d;V=V.copy()
+    _q=np.exp(-((_t-.22)/.42)**2)*np.clip((np.abs(V[:,0])/.05-.35)/.5,0,1)*np.clip((V[:,2]-_e[2]+.17)/.06,0,1);V[:,0]*=1+_k*_q*.10;_u=np.maximum(0,V[:,1]-_e[1]-.012);V[:,1]+=_k*_u*.20;V[:,1]-=_k*np.clip(_m[1]+.012-V[:,1],0,.06)*.16
+if id_=='BigH': # BELLY: round and proud
+    _w=W[:,[BN.index(x) for x in('hips','spine','chest')]].sum(1);_h=J['hips'][1];_c=J['hips'][2];_y=np.exp(-((V[:,1]-_h-.135)/np.where(V[:,1]>_h+.135,.20,.125))**2);_f=np.clip((V[:,2]-_c+.02)/.12,0,1);V=V.copy();V[:,2]+=_w*_y*_f*.085;V[:,0]*=1+_w*_y*.10
 bf=[f for f,x in zip(F,G) if x=='body'];b=np.zeros(len(V),bool);b[:13380]=1
 body,bid=g.sub(V,bf,b,'body');KB=KDTree(13380)
 zb=g.Z(V[:13380]);[KB.insert(p,i) for i,p in enumerate(zb)];KB.balance()
@@ -186,6 +192,7 @@ mouth=np.array([0,ey-.075,hf])
 exec(open('/home/claude/art/src/fit.py').read())
 exec(open('/home/claude/art/src/looks.py').read())
 if id_=='Gary':exec(open('/home/claude/art/src/shared.py').read());exec(open('/home/claude/art/src/gary.py').read())
+if id_=='BigH':exec(open('/home/claude/art/src/shared.py').read());exec(open('/home/claude/art/src/bigh.py').read())
 if id_=='Gaku':exec(open('/home/claude/art/src/shared.py').read());exec(open('/home/claude/art/src/gaku.py').read())
 if id_=='Ollie':exec(open('/home/claude/art/src/ollie.py').read())
 if id_=='Juannie':exec(open('/home/claude/art/src/juannie.py').read())
