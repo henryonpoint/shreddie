@@ -1,0 +1,10 @@
+# ================= CHAN: football Saturday, every day =================
+r("vp:.85,vr:1}];CAST","vp:.85,vr:1},\n {id:'Chan',nm:'Chan',shout:'Bet Bet',bio:'Doctor by day. Runs a 4.4 forty downhill and brings sushi in a hot dog bun to every tailgate.',board:1,sp:1.05,sk:1.05,po:1.09,gear:['#c9561b','#1b2a5c','#ffffff'],vp:.95,vr:1}];CAST")
+r("const ATT={","const ATT={Chan:[['board','up',.9,{e:'grin'}],['crossB','cross',.6,{f:-.05,e:'grin'}],['board','shaka',-.9,{big:1.3,tw:-.1,e:'laugh'}]],")
+r("BigH:'glass'}[c.id]","BigH:'glass',Chan:'shaka'}[c.id]")
+r("Gaku:.44,BigH:.5}","Gaku:.44,BigH:.5,Chan:.44}")
+r("function deckTex(c){const[A,B,D]=c.gear;","function deckTex(c){const[A,B,D]=c.gear;"+_o('ch_deck.js').rstrip('\n'))
+r("'CLEAR!','WHACK!'].map(","'CLEAR!','WHACK!','TACKLE!'].map(")
+r("'#43c6ff','#ffb52e'][i];x.fill()","'#43c6ff','#ffb52e','#ff8a3c'][i];x.fill()")
+r("{Slappy:5,Gaku:6,BigH:7}[a.c.id]","{Slappy:5,Gaku:6,BigH:7,Chan:8}[a.c.id]")
+r("#chips{grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}","#chips{grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}")
